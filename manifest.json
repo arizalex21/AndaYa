@@ -1,0 +1,25 @@
+{
+ "id": "/AndaYa/",
+ "name": "¡Anda ya! Curiosidades",
+ "short_name": "¡Anda ya!",
+ "lang": "es",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#5fd6cf",
+ "theme_color": "#5fd6cf",
+ "icons": [
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>¡Anda ya! Curiosidades</title>
+<meta name="claude:search" content="App de curiosidades en castellano: muestra un dato sorprendente cada vez, con uno distinto cada día. Se pasa al siguiente, se filtra por tema (ciencia, día a día, historia, animales, espacio, cuerpo, mundo, comida), se guardan favoritas y se copia el texto. Colores planos a pantalla completa con un dibujo grande por tema. También: datos curiosos, sabías que, trivia.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Una curiosidad distinta cada día: ciencia, día a día, historia y más.">
+<meta name="theme-color" content="#5fd6cf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="¡Anda ya!">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--c:#ff8364;--ink:#1d1330;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--c);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;transition:background .3s}
+button{font:500 16px/1.2 Rubik,system-ui,sans-serif;color:inherit;min-height:44px;border:0;border-radius:22px;padding:10px 16px;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{min-height:100%;max-width:760px;margin:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:24px;font-weight:800;margin:0;line-height:1.1}
+#temas{display:flex;gap:6px;overflow-x:auto;margin:8px -16px 0;padding:4px 16px;scrollbar-width:none}
+#temas button{flex:none}
+#temas [aria-pressed=true],#ver[aria-pressed=true]{background:var(--ink);color:#fff}
+</style></head><body><div id="app">
+<header><h1>¡Anda ya!</h1><button id="ver" aria-pressed="false">Guardadas</button></header>
+<nav id="temas" aria-label="Temas"></nav>
+<style>
+#ficha{flex:1;display:flex;flex-direction:column}
+#dibujo{flex:1 1 240px;min-height:170px;max-height:440px;display:grid;place-items:center}
+#dibujo svg{width:100%;height:100%;max-height:440px}
+#tema{margin:0;font-weight:500}
+h2{font-size:clamp(30px,8.4vw,48px);line-height:1.05;font-weight:800;margin:4px 0 10px;text-wrap:balance}
+#mas{margin:0 0 16px;max-width:60ch}
+#pie{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px}
+#pie button{background:rgba(255,255,255,.55)}
+#pie #sig{grid-column:1/-1;background:var(--ink);color:#fff;min-height:56px;border-radius:28px;font-size:18px}
+#pie [aria-pressed=true]{background:#fff}
+</style>
+<main id="ficha">
+<div id="dibujo" aria-hidden="true"></div>
+<div aria-live="polite"><p id="tema"></p><h2 id="tit"></h2><p id="mas"></p></div>
+<div id="pie"><button id="ant">Anterior</button><button id="gua" aria-pressed="false">Guardar</button><button id="cop">Copiar</button><button id="sig">Otra curiosidad</button></div>
+</main>
+<style>
+#lista{padding-top:16px}
+#lista ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#lista li{border-radius:20px;padding:16px 16px 8px}
+#lista h3{margin:0 0 4px;font-size:20px;line-height:1.15}
+#lista p{margin:0}
+#lista li button{padding-inline:0;text-decoration:underline}
+</style>
+<section id="lista" hidden></section>
+</div>
+<style>#upd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:5;background:var(--ink);color:#fff;width:max-content;max-width:94vw}</style>
+<button id="upd" hidden>Nueva versión · tocar para actualizar</button>
+<script>{
+const T={
+s:['Ciencia','#5fd6cf',`<ellipse cx="200" cy="284" rx="130" ry="10" fill="#2fa59f"/><path d="M168 30h64v84l86 138q12 28-20 28H102q-32 0-20-28l86-138z" fill="#fff"/><path d="M130 176q35-16 70 0t70 0l48 76q12 28-20 28H102q-32 0-20-28z" fill="#e8344e"/><path d="M270 176l48 76q12 28-20 28h-60q50-40 32-104z" fill="#b51e3b"/><rect x="154" y="18" width="92" height="22" rx="11" fill="#1d1330"/><g fill="#ffb3c0"><circle cx="150" cy="236" r="14"/><circle cx="196" cy="214" r="9"/><circle cx="222" cy="250" r="11"/></g><g fill="#ffc53d"><circle cx="292" cy="84" r="18"/><circle cx="326" cy="42" r="11"/><circle cx="98" cy="86" r="12"/></g>`],
+d:['Día a día','#ffab4a',`<ellipse cx="195" cy="276" rx="150" ry="13" fill="#d97c17"/><path d="M285 140h28a40 40 0 0 1 0 84h-40" fill="none" stroke="#1763c6" stroke-width="22"/><path d="M90 112h210v84q0 74-74 74h-62q-74 0-74-74z" fill="#2f7fe0"/><path d="M250 112h50v84q0 74-74 74h-30q60-40 54-158z" fill="#1763c6"/><ellipse cx="195" cy="112" rx="105" ry="22" fill="#fff"/><ellipse cx="195" cy="114" rx="88" ry="15" fill="#6b3a1e"/><g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"><path d="M150 76q-16-18 0-34t0-32M196 76q-16-18 0-34t0-32M242 76q-16-18 0-34t0-32"/></g>`],
+a:['Animales','#ff8364',`<ellipse cx="200" cy="284" rx="150" ry="10" fill="#d95a40"/><g fill="none" stroke="#7a2f8f" stroke-width="26" stroke-linecap="round"><path d="M150 185Q90 210 60 175"/><path d="M160 200Q120 270 60 255"/><path d="M185 205Q180 285 130 272"/><path d="M215 205Q220 285 270 272"/><path d="M240 200Q280 270 340 255"/><path d="M250 185Q310 210 340 175"/></g><path d="M200 20c70 0 92 55 82 108-6 32-22 50-22 74 0 22-120 22-120 0 0-24-16-42-22-74C108 75 130 20 200 20z" fill="#9b45b2"/><path d="M200 20c70 0 92 55 82 108-6 32-22 50-22 74 0 14-30 18-60 17 50-40 62-140 0-199z" fill="#7a2f8f"/><circle cx="168" cy="140" r="22" fill="#fff"/><circle cx="232" cy="140" r="22" fill="#fff"/><circle cx="174" cy="143" r="11" fill="#1d1330"/><circle cx="238" cy="143" r="11" fill="#1d1330"/><path d="M182 180q18 16 36 0" fill="none" stroke="#1d1330" stroke-width="6" stroke-linecap="round"/>`],
+e:['Espacio','#9d8cff',`<g fill="#fff"><circle cx="50" cy="60" r="5"/><circle cx="350" cy="45" r="7"/><circle cx="330" cy="250" r="5"/><circle cx="75" cy="245" r="7"/><circle cx="120" cy="25" r="4"/></g><path d="M62 200C20 240 150 225 250 165S380 60 338 100" fill="none" stroke="#fff1b8" stroke-width="20" stroke-linecap="round"/><circle cx="200" cy="150" r="98" fill="#ffc53d"/><path d="M258 71a98 98 0 0 1-140 133c80 20 165-40 140-133z" fill="#f08a24"/><path d="M106 124q90 26 176-26M103 160q100 24 190-30" stroke="#ffe39a" stroke-width="10" fill="none"/><path d="M62 200C20 240 150 225 250 165S380 60 338 100" fill="none" stroke="#fff1b8" stroke-width="20" stroke-linecap="round"/>`],
+c:['Cuerpo','#ff9ec4',`<path d="M20 155Q200-30 380 155Q200 330 20 155z" fill="#fff"/><path d="M20 155Q200-30 380 155Q200 40 20 155z" fill="#e0568f"/><circle cx="200" cy="158" r="78" fill="#1f8a8c"/><path d="M200 80a78 78 0 0 1 0 156c40-40 40-116 0-156z" fill="#146a70"/><circle cx="200" cy="158" r="38" fill="#1d1330"/><circle cx="176" cy="132" r="16" fill="#fff"/><g stroke="#1d1330" stroke-width="9" stroke-linecap="round"><path d="M70 92L48 62M132 58L118 24M200 46V10M268 58l14-34M330 92l22-30"/></g>`],
+h:['Historia','#ffc53d',`<circle cx="312" cy="70" r="40" fill="#fff3c9"/><path d="M250 270L330 130 400 270z" fill="#e39a1c"/><path d="M330 130L400 270H352z" fill="#b8730c"/><path d="M20 270L175 40 330 270z" fill="#f28c28"/><path d="M175 40L330 270H225z" fill="#b8560f"/><g stroke="#c96a14" stroke-width="5"><path d="M141 91h52M107 141h98M74 190h139M47 230h172"/></g><path d="M112 270v-34q16-22 32 0v34z" fill="#1d1330"/><path d="M0 268q200-14 400 0v32H0z" fill="#fbe08a"/>`],
+m:['Mundo','#5cc8f2',`<ellipse cx="200" cy="286" rx="80" ry="9" fill="#2d9cc9"/><path d="M200 246v30" stroke="#1d1330" stroke-width="12"/><path d="M270 42a118 118 0 0 1-140 198" fill="none" stroke="#1d1330" stroke-width="10" stroke-linecap="round"/><circle cx="190" cy="138" r="100" fill="#1763c6"/><path d="M118 90c20-34 66-40 76-24s-22 26-16 44 34 8 38 32-20 52-34 62-20-38-40-52-38-26-24-62zM232 74c22 2 42 22 50 44-14 10-30 4-38-8s-24-32-12-36zM238 168c14-10 36-8 38 2s-20 34-34 38-18-30-4-40z" fill="#6fd36b"/><path d="M190 38a100 100 0 0 1 0 200c60-50 60-150 0-200z" fill="#1d1330" opacity=".2"/>`],
+f:['Comida','#7fdca4',`<ellipse cx="205" cy="272" rx="140" ry="12" fill="#46b374"/><path d="M92 38c-8 120 70 220 220 196 20-4 24-22 8-30C220 190 150 130 124 34z" fill="#ffd83d"/><path d="M92 38c-8 120 70 220 220 196 12-2 18-10 16-18-130 20-206-70-216-180z" fill="#f0a91b"/><path d="M88 42l4-28 24-2 10 26z" fill="#6b4a1e"/><path d="M318 202q18 8 12 24l-16 6q-8-14 4-30z" fill="#6b4a1e"/><circle cx="290" cy="105" r="52" fill="#e8344e"/><path d="M300 54a52 52 0 0 1-32 98c50 0 66-60 32-98z" fill="#b51e3b"/><path d="M290 60q0-26 18-36" stroke="#6b4a1e" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M300 42q24-22 44-6-20 22-44 6z" fill="#1c7a45"/>`]};
+const D=`a1|Los pulpos tienen tres corazones|Dos llevan la sangre a las branquias y el tercero, al resto del cuerpo. Además, su sangre es azul: transporta el oxígeno con cobre en vez de con hierro.
+a2|La caca de los wombats es cuadrada|Sus intestinos tienen zonas rígidas y zonas elásticas que van dando forma de cubo. Son los únicos animales conocidos que lo hacen.
+a3|Las nutrias marinas a veces duermen de la mano|Así no se separan mientras flotan. También se enrollan en algas para que la corriente no se las lleve.
+a4|El corazón de una ballena azul pesa unos 180 kilos|Es el mayor del reino animal. Cuando la ballena bucea, puede bajar a solo unos pocos latidos por minuto.
+a5|Una jirafa tiene tantas vértebras en el cuello como tú|Siete. La diferencia es que cada una de las suyas puede medir unos 25 centímetros.
+a6|Los flamencos nacen grises|Se vuelven rosas por los pigmentos de las algas y los pequeños crustáceos que comen.
+a7|Los colibríes vuelan hacia atrás|Mueven las alas dibujando un ocho y así también se quedan quietos en el aire, delante de una flor.
+a8|Las vacas tienen amigas|En los experimentos se estresan menos cuando están con su compañera preferida que con una vaca cualquiera.
+a9|Hay un animal que sobrevivió al vacío del espacio|El tardígrado, de menos de un milímetro. En 2007 viajaron en una nave, expuestos al exterior, y varios volvieron vivos.
+a10|Un caracol tiene miles de dientes|Son microscópicos y están en la lengua, llamada rádula, que usa como una lima para raspar la comida.
+e1|En Venus, un día dura más que un año|Tarda unos 243 días terrestres en girar sobre sí mismo y solo 225 en dar la vuelta al Sol.
+e2|Las huellas de los astronautas siguen en la Luna|Allí no hay viento ni lluvia que las borre. Pueden durar millones de años.
+e3|Júpiter tiene una tormenta mayor que la Tierra|Es la Gran Mancha Roja. Se observa de forma continua al menos desde el siglo XIX y se va encogiendo.
+e4|El Sol es casi todo el sistema solar|Reúne cerca del 99,8 % de la masa. Los planetas, lunas y asteroides se reparten lo que queda.
+e5|Saturno flotaría en el agua|Su densidad media es menor que la del agua. El problema sería encontrar una bañera de ese tamaño.
+e6|En la Estación Espacial amanece 16 veces al día|Da una vuelta a la Tierra cada hora y media, más o menos.
+e7|Ves el Sol como era hace ocho minutos|Es lo que tarda su luz en llegar hasta aquí: unos 8 minutos y 20 segundos.
+e8|El volcán más alto conocido está en Marte|El monte Olimpo mide unos 22 kilómetros de altura, alrededor de dos veces y media el Everest.
+e9|La Luna se aleja de nosotros|Unos 3,8 centímetros al año. Se mide con láser, gracias a los espejos que dejaron allí las misiones Apolo.
+e10|Neptuno solo ha cumplido un año desde que lo conocemos|Se descubrió en 1846 y completó su primera vuelta al Sol desde entonces en 2011.
+c1|Tienes tantas bacterias como células propias|Se calculan unos 38 billones de bacterias y 30 billones de células humanas en un adulto medio.
+c2|Naciste con más huesos de los que tienes ahora|Un bebé tiene cerca de 300 piezas. Muchas se van uniendo hasta quedar en unos 206 huesos.
+c3|Tu hueso más pequeño mide unos 3 milímetros|Es el estribo y está en el oído. Sin él, el sonido no llegaría bien al oído interno.
+c4|Tu estómago cambia de piel cada pocos días|Renueva su capa interior constantemente para que su propio ácido no lo dañe.
+c5|Por la mañana eres más alto|Alrededor de un centímetro. Durante el día, el peso va comprimiendo los discos de la columna.
+c6|Tu cerebro gasta el 20 % de tu energía|Y eso que solo supone cerca del 2 % de tu peso.
+c7|No puedes hacerte cosquillas a ti mismo|El cerebro predice tus propios movimientos y rebaja la sensación. Sin sorpresa, no hay cosquillas.
+c8|Una parte de tu ojo respira directamente del aire|La córnea no tiene vasos sanguíneos, porque necesita ser transparente. Toma gran parte del oxígeno del aire.
+c9|Los gemelos idénticos no comparten huellas dactilares|Se forman antes de nacer y dependen también de pequeños detalles del entorno en el útero.
+c10|Tu corazón late unas 100.000 veces al día|A 70 latidos por minuto salen casi 37 millones al año.
+h1|Cleopatra vivió más cerca de la llegada a la Luna que de la Gran Pirámide|La pirámide se levantó unos 2.500 años antes de que ella naciera. El Apolo 11 llegó unos 2.000 años después de su muerte.
+h2|La Universidad de Oxford es más antigua que los aztecas|Ya se daban clases allí en 1096. Tenochtitlan, la capital azteca, se fundó hacia 1325.
+h3|Aún había mamuts cuando se construyó la Gran Pirámide|Un grupo aislado sobrevivió en la isla de Wrangel, en el Ártico, hasta hace unos 4.000 años.
+h4|La guerra más corta duró unos 38 minutos|Fue en 1896, entre el Reino Unido y Zanzíbar. Empezó a las nueve de la mañana y no llegó a las diez. Algunas fuentes la alargan hasta 45 minutos.
+h5|La Torre Eiffel se iba a desmontar|Tenía permiso para 20 años. Se salvó, en buena parte, porque era una antena de radio estupenda.
+h6|En 1518 hubo una epidemia de baile|En Estrasburgo, decenas de personas bailaron sin parar durante días. Todavía se discute la causa.
+h7|Los romanos lavaban la ropa con orina|Al fermentar produce amoniaco, que quita la grasa. Se recogía en recipientes por las calles.
+h8|El fax es anterior al teléfono|Alexander Bain patentó una máquina para enviar imágenes por cable en 1843. El teléfono se patentó en 1876.
+h9|Nintendo es del mismo año que la Torre Eiffel|1889. Empezó en Kioto fabricando cartas japonesas, casi un siglo antes de Super Mario.
+h10|Australia perdió una guerra contra los emús|En 1932 envió soldados con ametralladoras para proteger las cosechas. Las aves se dispersaban y la operación se abandonó.
+m1|Rusia y Estados Unidos están a menos de 4 kilómetros|Es la distancia entre las islas Diómedes, en el estrecho de Bering. Entre las dos pasa la línea de cambio de fecha.
+m2|El desierto más grande del mundo está helado|Es la Antártida. Un desierto se define por lo poco que llueve o nieva, no por el calor.
+m3|El euskera no tiene parientes conocidos|Es una lengua aislada: no se ha demostrado su relación con ninguna otra lengua viva, y ya estaba aquí antes que el latín.
+m4|Hay una isla que cambia de país cada seis meses|La isla de los Faisanes, en el río Bidasoa, entre Irun y Hendaia. España y Francia se turnan desde hace siglos.
+m5|La frontera terrestre más larga de Francia es con Brasil|Son unos 730 kilómetros, en la Guayana Francesa. Con España comparte algo más de 620.
+m6|El animal nacional de Escocia es el unicornio|Aparece en sus escudos desde la Edad Media, a menudo sujeto con cadenas de oro.
+m7|África está en los cuatro hemisferios|Es el único continente por el que pasan tanto el ecuador como el meridiano de Greenwich.
+m8|La orilla del mar Muerto está a más de 400 metros bajo el nivel del mar|Es la tierra firme más baja del planeta. Su agua es unas diez veces más salada que la del océano.
+m9|La bandera de Nepal no es un rectángulo|Es la única nacional que no tiene cuatro lados: son dos triángulos superpuestos.
+m10|Toda China tiene la misma hora|Por su anchura le tocarían cinco husos horarios. En el extremo oeste, en invierno, puede amanecer cerca de las diez.
+f1|El plátano es una baya y la fresa no|En botánica, la baya sale de un solo ovario y lleva las semillas dentro. El plátano cumple; la fresa, no.
+f2|La miel puede aguantar años y años|Tiene tan poca agua y es tan ácida que las bacterias apenas pueden vivir en ella. Bien cerrada, casi no se estropea.
+f3|Para la botánica, los cacahuetes no son frutos secos|Son legumbres, como las lentejas, y maduran bajo tierra.
+f4|El tomate se vendió como medicina|En los años 1830, en Estados Unidos, había pastillas de extracto de tomate que prometían curar casi todo. No lo hacían.
+f5|El cacao servía de dinero|Los aztecas pagaban con granos de cacao en los mercados. Hasta había quien los falsificaba.
+f6|Las zanahorias no siempre fueron naranjas|Las primeras que se cultivaron eran sobre todo moradas y amarillas. La naranja se extendió desde los Países Bajos hacia el siglo XVII.
+f7|Las manzanas flotan porque están llenas de aire|Cerca de una cuarta parte de su volumen es aire.
+f8|Casi todo el wasabi que comes no es wasabi|Suele ser rábano picante con mostaza y colorante. La planta auténtica es cara y pierde el aroma en minutos.
+f9|Para un gramo de azafrán hacen falta unas 150 flores|Cada una da solo tres hebras, y se recogen a mano.
+f10|El anacardo crece por fuera de su fruta|Cuelga debajo de una especie de pera carnosa, la manzana de cajú, que también se come.
+h11|Napoleón no era bajito|Medía alrededor de 1,68 metros, normal para su época. La confusión viene de las pulgadas francesas, más largas que las inglesas, y de las caricaturas.
+h12|Los vikingos no llevaban cascos con cuernos|No se ha encontrado ninguno de su época. La imagen se hizo popular en el siglo XIX, sobre todo con las óperas de Wagner.
+h13|Hubo un año de 445 días|Fue el 46 a. C. Julio César lo alargó para volver a cuadrar el calendario con las estaciones.
+h14|En España, al 4 de octubre de 1582 le siguió el 15|Se saltaron diez días al estrenar el calendario gregoriano, el que usamos ahora.
+h15|La torre de Pisa se torció antes de estar acabada|El suelo cedió cuando iban por las primeras plantas. Aun así siguieron, y tardaron casi 200 años en terminarla.
+h16|Las estatuas griegas eran de colores|Las pintaban con tonos vivos. Las vemos blancas porque la pintura se perdió con los siglos.
+h17|Los primeros campeones olímpicos modernos ganaron plata|En Atenas 1896, el primero recibía una medalla de plata y el segundo, una de cobre o bronce. El oro llegó en 1904.
+h18|La Gran Muralla no se ve desde la Luna|Es larguísima, pero muy estrecha y de un color parecido al del terreno. Desde allí es imposible distinguirla a simple vista.
+h19|El primer mensaje de la red que dio lugar a internet fue «LO»|En 1969 querían escribir «LOGIN», pero el sistema se cayó tras las dos primeras letras.
+h20|De la primera vuelta al mundo volvieron 18 hombres en el barco|Salieron unos 240 en 1519. La nao Victoria regresó en 1522 al mando de Juan Sebastián Elcano, de Getaria.
+s1|Un rayo calienta el aire más que la superficie del Sol|Puede llegar a unos 30.000 °C, unas cinco veces más. El aire se expande de golpe y eso es el trueno.
+s2|Los días son cada vez más largos|La Luna frena poco a poco el giro de la Tierra. Hace 70 millones de años, el día duraba una media hora menos.
+s3|En cada célula llevas unos dos metros de ADN|Está plegado dentro de un núcleo de apenas unas milésimas de milímetro.
+s4|Tienes genes emparentados con los de un plátano|Las tareas básicas de una célula son parecidas en casi toda la vida. Según cómo se cuente, tienen pariente en el plátano entre una cuarta parte y algo más de la mitad de tus genes.
+s5|Un átomo es casi todo espacio vacío|Si el átomo fuera un estadio de fútbol, el núcleo sería como una canica en el centro del campo.
+s6|Un diamante y la mina de un lápiz comparten ingrediente|Los dos tienen carbono. En el diamante y en el grafito, solo cambia cómo se colocan los átomos.
+s7|El sonido va cuatro veces más rápido en el agua|Unos 1.500 metros por segundo, frente a unos 340 en el aire.
+s8|En lo alto del Everest, el agua hierve a unos 70 °C|Hay menos presión y le cuesta menos convertirse en vapor. Por eso cocer pasta allí sería lentísimo.
+s9|Hay un metal que se derrite en la mano|Es el galio: se funde a poco menos de 30 °C.
+s10|Tu GPS funciona gracias a Einstein|Los relojes de los satélites se adelantan unos 38 microsegundos al día. Sin corregirlo, el error crecería unos 10 kilómetros diarios.
+d1|La cebolla te hace llorar para defenderse|Al cortarla suelta un gas que irrita los ojos. Si la enfrías antes y usas un cuchillo afilado, molesta menos.
+d2|El olor a lluvia tiene nombre|Se llama petricor. Mezcla aceites de las plantas y geosmina, una sustancia que producen bacterias del suelo.
+d3|El microondas nació de un dulce derretido en un bolsillo|Le pasó a Percy Spencer hacia 1945, junto a un aparato de radar. No está claro si era chocolate o una barrita de cacahuete.
+d4|Las notas adhesivas nacieron de un pegamento fallido|En 1968, Spencer Silver buscaba uno muy fuerte y le salió uno que apenas pegaba. Tardaron años en encontrarle uso.
+d5|El agujero de la tapa del boli puede salvar vidas|Está para que siga pasando algo de aire si alguien se la traga por accidente.
+d6|El bolsillo pequeño de los vaqueros era para el reloj|Para el de cadena, que se llevaba en el siglo XIX. El reloj cambió y el bolsillo se quedó.
+d7|El velcro se le ocurrió a un ingeniero paseando a su perro|George de Mestral miró al microscopio los cardos que se le pegaban y vio que tenían ganchitos.
+d8|Los dedos no se arrugan porque absorban agua|Lo ordena el sistema nervioso, que estrecha los vasos sanguíneos. Varios estudios dicen que así agarramos mejor lo mojado, aunque otro no lo confirmó.
+d9|El agujerito de la ventanilla del avión tiene su función|Equilibra la presión entre las capas de la ventana y ayuda a que no se empañe.
+d10|Lo primero que se vendió con código de barras fue un paquete de chicles|Fue en un supermercado de Ohio, en 1974.`.split('\n').map(l=>{const[id,t,d]=l.split('|');return{id,t,d,k:id[0]}});
+const $=i=>document.getElementById(i),N=D.length;
+// orden fijo que mezcla temas; el día de hoy decide por dónde se empieza
+const orden=[];for(let n=0;n<10;n++)[...'shdaemhcf'].forEach((k,j)=>orden.push(D.find(x=>x.id===k+((n*3+j)%10+1+(j===6?10:0)))));
+const h=new Date(),dia=Math.round(Date.UTC(h.getFullYear(),h.getMonth(),h.getDate())/864e5),hoy=orden[dia%N];
+let act=hoy.id,tema='',ver=false,fav=[];
+try{fav=JSON.parse(localStorage.getItem('andaya_fav')||'[]').filter(i=>D.some(x=>x.id===i))}catch(e){}
+const guarda=()=>{try{localStorage.setItem('andaya_fav',JSON.stringify(fav))}catch(e){}};
+$('temas').innerHTML=[['','Todas'],...[...'sdhaecmf'].map(k=>[k,T[k][0]])].map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');
+const comparte=/github\.io$/.test(location.hostname)&&!!navigator.share;
+const pinta=()=>{
+ const x=D.find(y=>y.id===act),t=T[x.k];
+ document.body.style.background=ver?'#fff':t[1];
+ document.querySelector('meta[name=theme-color]').content=ver?'#ffffff':t[1];
+ $('ver').setAttribute('aria-pressed',ver);$('ver').textContent=ver?'Volver':'Guardadas'+(fav.length?' '+fav.length:'');
+ $('temas').hidden=$('ficha').hidden=ver;$('lista').hidden=!ver;
+ for(const b of $('temas').children)b.setAttribute('aria-pressed',b.dataset.k===tema);
+ if(ver){$('lista').innerHTML=fav.length?'<ul>'+fav.map(i=>{const y=D.find(z=>z.id===i);return`<li style="background:${T[y.k][1]}"><h3>${y.t}</h3><p>${y.d}</p><button data-q="${i}" aria-label="Quitar: ${y.t}">Quitar</button></li>`}).join('')+'</ul>':'<h2>Aún no has guardado ninguna</h2><p>Toca «Guardar» en las que quieras contar luego.</p>';return}
+ $('dibujo').innerHTML=`<svg viewBox="0 0 400 300">${t[2]}</svg>`;
+ $('tema').textContent=x===hoy?'La curiosidad de hoy':t[0];$('tit').textContent=x.t;$('mas').textContent=x.d;
+ const g=fav.includes(act);$('gua').textContent=g?'Guardada':'Guardar';$('gua').setAttribute('aria-pressed',g);$('cop').textContent=comparte?'Compartir':'Copiar'};
+const mueve=p=>{const l=orden.filter(x=>!tema||x.k===tema),i=l.findIndex(x=>x.id===act);act=l[(i+p+l.length)%l.length].id;pinta()};
+$('sig').onclick=()=>mueve(1);$('ant').onclick=()=>mueve(-1);
+$('ver').onclick=()=>{ver=!ver;pinta()};
+$('temas').onclick=e=>{const b=e.target.closest('button');if(!b)return;tema=b.dataset.k;if(tema&&act[0]!==tema)act=orden.find(x=>x.k===tema).id;pinta()};
+$('gua').onclick=()=>{fav=fav.includes(act)?fav.filter(i=>i!==act):[act,...fav];guarda();pinta()};
+$('lista').onclick=e=>{const i=e.target.dataset.q;if(i){fav=fav.filter(j=>j!==i);guarda();pinta()}};
+$('cop').onclick=async()=>{const x=D.find(y=>y.id===act),texto=`¿Sabías que…? ${x.t}. ${x.d}`;if(comparte){navigator.share({text:texto}).catch(()=>{});return}try{await navigator.clipboard.writeText(texto);$('cop').textContent='Copiada'}catch(e){$('cop').textContent='No se pudo'}};
+addEventListener('keydown',e=>{if(ver)return;if(e.key==='ArrowRight')mueve(1);if(e.key==='ArrowLeft')mueve(-1)});
+let x0,y0;$('ficha').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+$('ficha').addEventListener('touchend',e=>{const a=e.changedTouches[0].clientX-x0,b=e.changedTouches[0].clientY-y0;if(Math.abs(a)>60&&Math.abs(a)>2*Math.abs(b))mueve(a<0?1:-1)},{passive:true});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({act,tema,ver}));
+const ini=d=>{if(D.some(x=>x.id===d?.act)){act=d.act;tema=d.tema||'';ver=!!d.ver}pinta()};
+hot?.ready?hot.ready(ini):ini(hot?.data);
+// Aviso de versión nueva (solo en la web propia)
+const VERSION='2026.12.28-1';
+const check=async()=>{if(window.claude||!/github\.io$/.test(location.hostname))return;
+ try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([^']+)'/)||[])[1];
+  if(v&&v!==VERSION){$('upd').hidden=false;$('upd').onclick=()=>location.replace(location.pathname+'?v='+v)}}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});check();
+}</script></body></html>
