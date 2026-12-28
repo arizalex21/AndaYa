@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>¡Anda ya! Curiosidades</title>
-<meta name="claude:search" content="App de curiosidades en castellano: muestra un dato sorprendente cada vez, con uno distinto cada día. Se pasa al siguiente, se filtra por tema (ciencia, día a día, historia, animales, espacio, cuerpo, mundo, comida, palabras, arte y música, tecnología, deporte), se guardan favoritas y se copia el texto. Colores planos a pantalla completa con un dibujo grande por tema. También: datos curiosos, sabías que, trivia.">
+<meta name="claude:search" content="App de curiosidades en castellano: cinco preguntas al día de temas distintos, con tres opciones y la explicación después. Lleva racha, aciertos, repaso de días anteriores, colección por temas (ciencia, historia, animales, palabras, deporte y más) y favoritas. Colores planos con un dibujo grande por tema. También: datos curiosos, trivia, quiz diario, sabías que.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Una curiosidad distinta cada día: ciencia, día a día, historia y más.">
-<meta name="theme-color" content="#5fd6cf">
+<meta name="description" content="Cinco curiosidades al día: adivina, aprende y mantén la racha.">
+<meta name="theme-color" content="#ffc53d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="¡Anda ya!">
@@ -13,52 +13,33 @@
 <link rel="icon" type="image/png" href="icon-512.png">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--c:#ff8364;--ink:#1d1330;--paper:#fff}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--c);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;transition:background .3s}
-button{font:500 16px/1.2 Rubik,system-ui,sans-serif;color:inherit;min-height:44px;border:0;border-radius:22px;padding:10px 16px;background:none;cursor:pointer}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-[hidden]{display:none!important}
+:root{color-scheme:light;--ink:#1d1330}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#ffc53d;color:var(--ink);font:17px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;transition:background .3s}
+button{font:500 16px/1.2 Rubik,system-ui,sans-serif;color:inherit;min-height:44px;border:0;border-radius:22px;padding:10px 14px;background:rgba(255,255,255,.55);cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}[hidden]{display:none!important}
+p,h1,h2,h3{margin:0}h2{font-size:clamp(26px,7.4vw,42px);line-height:1.08;font-weight:800;text-wrap:balance}
+.pri{background:var(--ink);color:#fff;min-height:56px;border-radius:28px;font-size:18px;width:100%}
+#app{min-height:100%;max-width:640px;margin:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+nav{display:flex;gap:4px;margin:0 -6px}nav button{background:none;flex:1;padding-inline:6px}nav [aria-pressed=true]{background:var(--ink);color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#app{min-height:100%;max-width:760px;margin:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px}
-h1{font-size:24px;font-weight:800;margin:0;line-height:1.1}
-#temas{display:flex;gap:6px;overflow-x:auto;margin:8px -16px 0;padding:4px 16px;scrollbar-width:none}
-#temas button{flex:none}
-#temas [aria-pressed=true],#ver[aria-pressed=true]{background:var(--ink);color:#fff}
 </style></head><body><div id="app">
-<header><h1>¡Anda ya!</h1><button id="ver" aria-pressed="false">Guardadas</button></header>
-<nav id="temas" aria-label="Temas"></nav>
+<nav aria-label="Apartados"><button data-t="hoy">Hoy</button><button data-t="col">Colección</button><button data-t="fav">Guardadas</button></nav>
 <style>
-#ficha{flex:1;display:flex;flex-direction:column}
-#dibujo{flex:1 1 240px;min-height:170px;max-height:440px;display:grid;place-items:center}
-#dibujo svg{width:100%;height:100%;max-height:440px}
-#tema{margin:0;font-weight:500}
-h2{font-size:clamp(30px,8.4vw,48px);line-height:1.05;font-weight:800;margin:4px 0 10px;text-wrap:balance}
-#mas{margin:0 0 16px;max-width:60ch}
-#pie{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px}
-#pie button{background:rgba(255,255,255,.55)}
-#pie #sig{grid-column:1/-1;background:var(--ink);color:#fff;min-height:56px;border-radius:28px;font-size:18px}
-#pie :disabled{opacity:.45}
-#pie [aria-pressed=true]{background:#fff}
+main{flex:1;display:flex;flex-direction:column;padding-top:12px}
+.pasos{display:flex;gap:6px}.pasos i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.5)}.pasos .si{background:var(--ink)}.pasos .no{background:repeating-linear-gradient(115deg,var(--ink) 0 4px,transparent 4px 8px)}.pasos .ya{background:#fff}
+.dib{flex:1 1 150px;min-height:120px;max-height:330px;margin:8px 0}.dib svg{width:100%;height:100%;display:block}
+.tema{font-weight:500;margin-bottom:4px}
+.ops{display:grid;gap:8px;margin-top:16px}.ops button{min-height:54px;border-radius:18px;text-align:start;padding:10px 18px;font-size:17px;background:#fff}
+.ver{display:inline-block;background:#fff;border-radius:16px;padding:6px 14px;font-weight:500;margin-bottom:10px;align-self:start}
+.mas{margin:8px 0 14px}.fila{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.fila [aria-pressed=true]{background:#fff}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.cifras div{background:rgba(255,255,255,.55);border-radius:18px;padding:12px 6px;text-align:center;font-size:14px;line-height:1.25}.cifras b{display:block;font-size:32px;line-height:1.1;font-weight:800}
+.lista{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.lista li{border-radius:18px;padding:14px 16px 6px}.lista h3{font-size:19px;line-height:1.15;margin-bottom:4px}.lista button{background:none;padding:0;text-decoration:underline;margin-inline-end:20px}
+.temas{display:grid;gap:8px;margin-top:14px}.temas button{display:block;width:100%;text-align:start;border-radius:18px;padding:12px 16px;min-height:62px}.temas span{display:flex;justify-content:space-between;margin-bottom:8px}.temas i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.6)}.temas i i{background:var(--ink)}
+.copia{margin-top:32px}.copia h3{font-size:19px;margin-bottom:4px}.copia textarea{width:100%;height:120px;margin:10px 0;border:2px solid var(--ink);border-radius:14px;padding:10px;font:16px/1.4 ui-monospace,monospace;color:var(--ink);background:#fff}.copia .fila{margin-top:10px}
+#upd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:5;background:var(--ink);color:#fff;width:max-content;max-width:94vw}
 </style>
-<main id="ficha">
-<div id="dibujo" aria-hidden="true"></div>
-<div aria-live="polite"><p id="tema"></p><h2 id="tit"></h2><p id="mas"></p></div>
-<div id="pie"><button id="ant">Anterior</button><button id="gua" aria-pressed="false">Guardar</button><button id="cop">Copiar</button><button id="sig">Otra curiosidad</button></div>
-</main>
-<style>
-#lista{padding-top:16px}
-#lista ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#lista li{border-radius:20px;padding:16px 16px 8px}
-#lista h3{margin:0 0 4px;font-size:20px;line-height:1.15}
-#lista p{margin:0}
-#lista li button{padding-inline:0;text-decoration:underline}
-</style>
-<section id="lista" hidden></section>
-</div>
-<style>#upd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:5;background:var(--ink);color:#fff;width:max-content;max-width:94vw}</style>
+<main id="v"></main></div>
 <button id="upd" hidden>Nueva versión · tocar para actualizar</button>
 <script>{
 const T={
@@ -74,6 +55,7 @@ c:['Cuerpo','#ff9ec4',`<path d="M20 155Q200-30 380 155Q200 330 20 155z" fill="#f
 h:['Historia','#ffc53d',`<circle cx="312" cy="70" r="40" fill="#fff3c9"/><path d="M250 270L330 130 400 270z" fill="#e39a1c"/><path d="M330 130L400 270H352z" fill="#b8730c"/><path d="M20 270L175 40 330 270z" fill="#f28c28"/><path d="M175 40L330 270H225z" fill="#b8560f"/><g stroke="#c96a14" stroke-width="5"><path d="M141 91h52M107 141h98M74 190h139M47 230h172"/></g><path d="M112 270v-34q16-22 32 0v34z" fill="#1d1330"/><path d="M0 268q200-14 400 0v32H0z" fill="#fbe08a"/>`],
 m:['Mundo','#5cc8f2',`<ellipse cx="200" cy="286" rx="80" ry="9" fill="#2d9cc9"/><path d="M200 246v30" stroke="#1d1330" stroke-width="12"/><path d="M270 42a118 118 0 0 1-140 198" fill="none" stroke="#1d1330" stroke-width="10" stroke-linecap="round"/><circle cx="190" cy="138" r="100" fill="#1763c6"/><path d="M118 90c20-34 66-40 76-24s-22 26-16 44 34 8 38 32-20 52-34 62-20-38-40-52-38-26-24-62zM232 74c22 2 42 22 50 44-14 10-30 4-38-8s-24-32-12-36zM238 168c14-10 36-8 38 2s-20 34-34 38-18-30-4-40z" fill="#6fd36b"/><path d="M190 38a100 100 0 0 1 0 200c60-50 60-150 0-200z" fill="#1d1330" opacity=".2"/>`],
 f:['Comida','#7fdca4',`<ellipse cx="205" cy="272" rx="140" ry="12" fill="#46b374"/><path d="M92 38c-8 120 70 220 220 196 20-4 24-22 8-30C220 190 150 130 124 34z" fill="#ffd83d"/><path d="M92 38c-8 120 70 220 220 196 12-2 18-10 16-18-130 20-206-70-216-180z" fill="#f0a91b"/><path d="M88 42l4-28 24-2 10 26z" fill="#6b4a1e"/><path d="M318 202q18 8 12 24l-16 6q-8-14 4-30z" fill="#6b4a1e"/><circle cx="290" cy="105" r="52" fill="#e8344e"/><path d="M300 54a52 52 0 0 1-32 98c50 0 66-60 32-98z" fill="#b51e3b"/><path d="M290 60q0-26 18-36" stroke="#6b4a1e" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M300 42q24-22 44-6-20 22-44 6z" fill="#1c7a45"/>`]};
+// id | título | explicación
 const D=`a1|Los pulpos tienen tres corazones|Dos llevan la sangre a las branquias y el tercero, al resto del cuerpo. Además, su sangre es azul: transporta el oxígeno con cobre en vez de con hierro.
 a2|La caca de los wombats es cuadrada|Sus intestinos tienen zonas rígidas y zonas elásticas que van dando forma de cubo. Son los únicos animales conocidos que lo hacen.
 a3|Las nutrias marinas a veces duermen de la mano|Así no se separan mientras flotan. También se enrollan en algas para que la corriente no se las lleve.
@@ -374,49 +356,385 @@ o17|Hay más partidas de ajedrez posibles que átomos en el universo visible|Se 
 o18|Las mujeres compitieron en los Juegos por primera vez en 1900|Fue en París. Eran 22 entre casi mil deportistas.
 o19|Los aros olímpicos no representan cada uno un continente|El conjunto simboliza la unión de los cinco. Los colores se eligieron porque salían en las banderas de entonces.
 o20|El CrossFit pone nombres de mujer a sus entrenos clásicos|Fran, Grace o Helen. Muchos de los que llevan apellido, como Murph, homenajean a militares caídos.`.split('\n').map(l=>{const[id,t,d]=l.split('|');return{id,t,d,k:id[0]}});
-const $=i=>document.getElementById(i),N=D.length;
-const lee=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch(e){return v}},pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const vale=i=>D.some(x=>x.id===i);
-let tema='',ver=false,fav=lee('andaya_fav',[]).filter(vale),vistas=lee('andaya_vistas',[]).filter(vale),hist=[],pos=0;
-// Elige una al azar entre las que no has visto; al acabar un tema, vuelve a empezar
-const nueva=()=>{const act=hist[pos],l=D.filter(x=>(!tema||x.k===tema)&&x.id!==act);let q=l.filter(x=>!vistas.includes(x.id));
- if(!q.length){vistas=vistas.filter(i=>!l.some(x=>x.id===i));q=l}
- const ks=[...new Set(q.map(x=>x.k))],otros=ks.filter(k=>k!==act?.[0]),k=(otros.length?otros:ks);const e=k[Math.floor(Math.random()*k.length)],m=q.filter(x=>x.k===e);return m[Math.floor(Math.random()*m.length)].id};
-const ve=i=>{if(!vistas.includes(i)){vistas.push(i);pon('andaya_vistas',vistas)}};
-const h=new Date(),fecha=h.getFullYear()+'-'+(h.getMonth()+1)+'-'+h.getDate();
-let dia=lee('andaya_dia',null);if(!dia||dia.f!==fecha||!vale(dia.id)){dia={f:fecha,id:nueva()};pon('andaya_dia',dia)}
-hist=[dia.id];
-const guarda=()=>pon('andaya_fav',fav);
-$('temas').innerHTML=[['','Todas'],...[...'sdhlrtaecmfo'].map(k=>[k,T[k][0]])].map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');
+// id | pregunta | correcta | mal | mal
+`a1|¿Cuántos corazones tiene un pulpo?|Tres|Uno|Ocho
+a2|¿Qué forma tiene la caca de los wombats?|De cubo|De espiral|De estrella
+a3|¿Qué hacen a veces las nutrias marinas para no separarse al dormir?|Se cogen de la mano|Se atan con la cola|Se turnan para vigilar
+a4|¿Cuánto pesa el corazón de una ballena azul?|Unos 180 kilos|Unos 20 kilos|Unas 5 toneladas
+a5|¿Cuántas vértebras tiene una jirafa en el cuello?|7, como tú|14|25
+a6|¿De qué color nacen los flamencos?|Grises|Rosas|Amarillos
+a7|¿Qué puede hacer volando un colibrí?|Ir hacia atrás|Dormir en el aire|Cruzar un océano sin parar
+a8|¿Con quién se estresan menos las vacas?|Con su vaca preferida|Solas y en silencio|Con cualquier otra vaca
+a9|¿Qué animal sobrevivió expuesto al vacío del espacio?|El tardígrado|La cucaracha|El escorpión
+a10|¿Dónde tiene un caracol miles de dientes?|En la lengua|En el borde de la concha|En el estómago
+a11|¿Cómo se indican las abejas dónde hay flores?|Bailando|Zumbando en morse|Dejando gotas de miel
+a12|¿Cómo duermen los delfines?|Con medio cerebro despierto|Enterrados en la arena|Solo una vez a la semana
+a13|¿Por qué giran tanto la cabeza los búhos?|No pueden mover los ojos|Solo oyen por un lado|Para asustar a sus presas
+a14|¿Quién se queda embarazado en los caballitos de mar?|El macho|La hembra|Los dos por turnos
+a15|¿Cuánto dura el embarazo de una elefanta?|Unos 22 meses|Unos 9 meses|Unos 5 años
+a16|¿Cuál es el único mamífero que vuela de verdad?|El murciélago|La ardilla voladora|El lémur volador
+a17|¿De qué color es la piel del oso polar?|Negra|Blanca|Rosa
+a18|¿Qué tiene de raro el ornitorrinco?|Pone huevos y da leche|Tiene plumas y pelo|Respira bajo el agua
+a19|¿Qué sabor no notan los gatos?|El dulce|El amargo|El ácido
+a20|¿Qué velocidad alcanza un halcón peregrino en picado?|Más de 300 km/h|Unos 90 km/h|Unos 150 km/h
+a21|¿Qué ave viaja cada año del Ártico a la Antártida y vuelve?|El charrán ártico|La cigüeña blanca|El frailecillo
+a22|¿Qué recuerdan los cuervos durante años?|Las caras de la gente|Los números de las casas|Las canciones de la radio
+a23|¿Qué puede hacer la medusa Turritopsis cuando se hiere?|Volver a una fase joven|Dividirse en diez|Convertirse en piedra
+a24|¿Qué tienen los koalas muy parecido a nosotros?|Las huellas dactilares|El grupo sanguíneo|Los dientes de leche
+a25|¿Qué les falta a las estrellas de mar?|El cerebro|El estómago|La boca
+e1|En Venus, ¿qué dura más?|Un día|Un año|Duran lo mismo
+e2|¿Qué pasa con las huellas de los astronautas en la Luna?|Siguen allí|Las borró el viento|Desaparecieron en un año
+e3|¿Qué es la Gran Mancha Roja de Júpiter?|Una tormenta|Un volcán|Un mar de lava
+e4|¿Qué parte de la masa del sistema solar es el Sol?|Cerca del 99,8 %|Cerca del 50 %|Cerca del 75 %
+e5|¿Qué planeta flotaría en el agua?|Saturno|Marte|Mercurio
+e6|¿Cuántos amaneceres ven al día en la Estación Espacial?|16|1|4
+e7|¿Cuánto tarda en llegar la luz del Sol?|Unos 8 minutos|Menos de un segundo|Unas 5 horas
+e8|¿Dónde está el volcán más alto conocido?|En Marte|En Hawái|En Venus
+e9|¿Qué hace la Luna cada año?|Se aleja un poco|Se acerca un poco|Gira más deprisa
+e10|¿Cuántas vueltas al Sol ha completado Neptuno desde que lo descubrimos?|Una|Diez|Ciento ochenta
+e11|¿Por qué no se oye nada en el espacio?|Casi no hay nada que transmita el sonido|Hace demasiado frío|El Sol lo tapa todo
+e12|¿Cuántas Tierras cabrían dentro del Sol?|Más de un millón|Unas mil|Unas cincuenta mil
+e13|¿Cuál es el objeto humano más lejano?|La sonda Voyager 1|El telescopio Hubble|La bandera del Apolo 11
+e14|¿Cuál es el planeta más caliente?|Venus|Mercurio|Marte
+e15|¿Qué tiene de raro Urano?|Gira tumbado|No gira nunca|Tiene forma de huevo
+e16|¿Por qué vemos siempre la misma cara de la Luna?|Gira al ritmo de su órbita|No gira sobre sí misma|La otra cara no refleja luz
+e17|¿De qué color son los atardeceres en Marte?|Azules|Rojos|Verdes
+e18|¿Qué hace el Sol dentro de la galaxia?|Dar vueltas a su centro|Quedarse quieto|Caer hacia Andrómeda
+e19|¿Cuánto pesaría una cucharadita de estrella de neutrones?|Más de mil millones de toneladas|Unos cien kilos|Lo mismo que un camión
+e20|¿Qué les pasa a los astronautas en el espacio?|Crecen unos centímetros|Pierden el pelo|Les cambia el color de ojos
+e21|¿De qué son los lagos de Titán?|De metano|De agua salada|De lava
+e22|¿Qué galaxia se puede ver sin telescopio?|Andrómeda|El Sombrero|El Remolino
+c1|¿Cuántas bacterias llevas encima?|Más o menos como células tuyas|Mil veces menos que células|Cien veces más que células
+c2|¿Quién tiene más huesos?|Un bebé|Un adulto|Los dos igual
+c3|¿Dónde está tu hueso más pequeño?|En el oído|En el dedo meñique|En la nariz
+c4|¿Cada cuánto renueva tu estómago su capa interior?|Cada pocos días|Cada siete años|Nunca
+c5|¿Cuándo eres más alto?|Por la mañana|Por la noche|Después de comer
+c6|¿Cuánta de tu energía gasta el cerebro?|Un 20 %|Un 2 %|Un 60 %
+c7|¿Por qué no puedes hacerte cosquillas?|Tu cerebro predice el movimiento|Tus manos no son sensibles|Hace falta otra temperatura
+c8|¿Qué parte del ojo toma oxígeno del aire?|La córnea|La retina|El iris
+c9|¿Qué no comparten los gemelos idénticos?|Las huellas dactilares|El grupo sanguíneo|El color natural de los ojos
+c10|¿Cuántas veces late tu corazón al día?|Unas 100.000|Unas 10.000|Unos 5 millones
+c11|¿Cuánto líquido filtran tus riñones al día?|Unos 180 litros|Unos 2 litros|Unos 20 litros
+c12|¿Cuánto vive un glóbulo rojo?|Unos cuatro meses|Un día|Toda tu vida
+c13|¿Qué es lo más duro de tu cuerpo?|El esmalte de los dientes|El cráneo|Las uñas
+c14|¿Dónde notas el sabor amargo?|En toda la lengua|Solo al fondo|Solo en la punta
+c15|¿Qué hacen tus oídos mientras duermes?|Siguen recibiendo sonidos|Se apagan del todo|Oyen solo los graves
+c16|¿Cuánto ADN comparten dos personas cualesquiera?|Cerca del 99,9 %|Cerca del 50 %|Cerca del 75 %
+c17|¿Cuál es tu órgano más grande?|La piel|El hígado|El pulmón
+c18|¿Cuánto cerebro usas?|Prácticamente todo|El 10 %|La mitad
+c19|¿Qué pulmón es más pequeño?|El izquierdo|El derecho|Son iguales
+c20|¿Cuál es tu hueso más largo?|El fémur|La tibia|El húmero
+c21|¿Cuántas veces parpadeas por minuto?|Unas 15|Unas 2|Unas 60
+c22|¿Cuánto mide tu intestino delgado?|Unos 6 metros|Unos 60 centímetros|Unos 25 metros
+h1|¿De qué vivió más cerca Cleopatra?|De la llegada a la Luna|De la Gran Pirámide|De las dos por igual
+h2|¿Qué es más antiguo?|La Universidad de Oxford|La capital de los aztecas|Son del mismo siglo
+h3|¿Qué animal vivía aún cuando se hizo la Gran Pirámide?|El mamut|El tiranosaurio|El trilobites
+h4|¿Cuánto duró la guerra más corta?|Unos 38 minutos|Dos días|Tres semanas
+h5|¿Qué ayudó a salvar la Torre Eiffel del desguace?|Que servía de antena de radio|Que la compró un millonario|Que era demasiado pesada
+h6|¿Qué epidemia extraña hubo en Estrasburgo en 1518?|Una de baile|Una de risa|Una de hipo
+h7|¿Con qué lavaban la ropa los romanos?|Con orina|Con leche|Con vino
+h8|¿Qué se patentó antes?|El fax|El teléfono|La bombilla de Edison
+h9|¿Qué fabricaba Nintendo cuando nació, en 1889?|Cartas|Relojes|Paraguas
+h10|¿Contra quién «perdió» Australia en 1932?|Contra los emús|Contra los canguros|Contra los conejos
+h11|¿Cómo era Napoleón de alto?|De estatura normal|Muy bajito|Altísimo
+h12|¿Qué no llevaban los cascos vikingos?|Cuernos|Metal|Protección para la nariz
+h13|¿Cuántos días tuvo el año 46 a. C.?|445|365|300
+h14|En España, ¿qué día siguió al 4 de octubre de 1582?|El 15 de octubre|El 5 de octubre|El 1 de noviembre
+h15|¿Cuándo se torció la torre de Pisa?|Mientras la construían|En un terremoto del siglo XIX|Cien años después de acabarla
+h16|¿Cómo eran las estatuas griegas?|De colores vivos|Blancas del todo|Negras y doradas
+h17|¿Qué medalla recibían los campeones en Atenas 1896?|De plata|De oro|De platino
+h18|¿Se ve la Gran Muralla desde la Luna a simple vista?|No|Sí, siempre|Solo de noche
+h19|¿Qué decía el primer mensaje de la red que dio lugar a internet?|LO|HOLA|SOS
+h20|¿Cuántos volvieron en la nao Victoria con Elcano?|18|5|120
+h21|¿Qué récord mantiene el Panteón de Roma?|La mayor cúpula de hormigón sin armar|La columna más alta|El templo más antiguo en pie
+h22|¿Quién vio primero los bisontes de Altamira?|Una niña de ocho años|Un pastor con su perro|Un pintor francés
+h23|¿Para qué servía sobre todo la cuarta chimenea del Titanic?|Para ventilar y aparentar|Para la caldera más grande|Para dar la alarma
+h24|¿Cuánto duró la guerra de los Cien Años?|116 años|100 años justos|87 años
+h25|En nuestro calendario, ¿en qué mes fue la Revolución de Octubre?|En noviembre|En octubre|En septiembre
+h26|¿Qué une los bloques del acueducto de Segovia?|Nada, encajan solos|Cemento romano|Clavos de plomo
+h27|¿A cuánta población de Europa mató la peste negra?|Al menos a un tercio|A una de cada cien personas|A casi toda
+h28|¿Dónde se imprimía con tipos de metal antes que Gutenberg?|En Corea|En Egipto|En Portugal
+h29|¿Qué tiene Islandia desde el año 930?|Un parlamento|Un metro de piedra|Una universidad
+h30|¿Cómo se llamaba antes Nueva York?|Nueva Ámsterdam|Nueva Londres|Nueva París
+h31|¿De qué color era al principio la Estatua de la Libertad?|Marrón cobre|Verde|Blanca
+h32|¿En cuántas escrituras está el texto de la piedra de Rosetta?|En tres|En una|En siete
+h33|¿Quién fue Hatshepsut?|Una mujer faraón|Una diosa con cabeza de gato|Una pirámide perdida
+h34|¿Qué país fue el primero donde votaron las mujeres?|Nueva Zelanda|Francia|Estados Unidos
+h35|¿Qué hay por miles en las paredes de Pompeya?|Grafitis|Espejos|Mapas del Vesubio
+h36|¿Qué coincidió en el tiempo?|Samuráis, fax y Lincoln|Samuráis, radio y Colón|Samuráis, cine y Cleopatra
+h37|¿Con cuántos años murió Alejandro Magno?|Con 32|Con 58|Con 71
+h38|¿Qué precipitó la caída del Muro de Berlín?|Un anuncio confuso en directo|Un gran terremoto|Una apuesta entre alcaldes
+h39|¿Cuál es la única enfermedad humana erradicada?|La viruela|La polio|El sarampión
+h40|¿Qué es el Código de Hammurabi?|Un conjunto de leyes|Un mapa de estrellas|Un lenguaje secreto
+h41|¿Qué le pasó al barco sueco Vasa en su primer viaje?|Se hundió enseguida|Lo robaron unos piratas|Descubrió Groenlandia
+h42|¿Dónde se inventaron los billetes?|En China|En Italia|En Inglaterra
+h43|¿Dónde está el puente transbordador más antiguo del mundo?|En Bizkaia|En Londres|En Hamburgo
+m1|¿Qué distancia mínima hay entre Rusia y Estados Unidos?|Menos de 4 kilómetros|Unos 400 kilómetros|Unos 3.000 kilómetros
+m2|¿Cuál es el desierto más grande del mundo?|La Antártida|El Sáhara|El Gobi
+m3|¿Qué lengua viva es pariente demostrada del euskera?|Ninguna|El finés|El georgiano
+m4|¿Qué hace la isla de los Faisanes cada seis meses?|Cambia de país|Queda bajo el agua|Cambia de nombre
+m5|¿Con qué país tiene Francia su frontera más larga?|Con Brasil|Con España|Con Alemania
+m6|¿Cuál es el animal nacional de Escocia?|El unicornio|La oveja|El monstruo del lago Ness
+m7|¿Qué continente está en los cuatro hemisferios?|África|Asia|Oceanía
+m8|¿Dónde está la tierra firme más baja del planeta?|A orillas del mar Muerto|En los Países Bajos|En el valle de la Muerte
+m9|¿Qué tiene de especial la bandera de Nepal?|No es un rectángulo|No tiene colores|Es distinta por cada lado
+m10|¿Cuántas horas oficiales distintas hay en China?|Una|Cinco|Tres
+m11|¿Cuántos husos horarios tiene Rusia?|Once|Cuatro|Diecinueve
+m12|¿Cuál es el país más pequeño del mundo?|El Vaticano|Mónaco|San Marino
+m13|¿Qué país tiene la costa más larga?|Canadá|Australia|Indonesia
+m14|¿Qué país está entero dentro de Sudáfrica?|Lesoto|Botsuana|Namibia
+m15|¿Qué gran ciudad está en dos continentes?|Estambul|El Cairo|Moscú
+m16|¿Cuántas veces es mayor África que Groenlandia?|Unas 14|Son casi iguales|Unas 3
+m17|¿Qué lago guarda una quinta parte del agua dulce líquida de la superficie?|El Baikal|El Victoria|El Titicaca
+m18|Midiendo desde la base, ¿qué montaña gana al Everest?|El Mauna Kea|El Teide|El Mont Blanc
+m19|¿En qué país está la cascada más alta?|En Venezuela|En Canadá|En Zambia
+m20|¿Qué profundidad tiene la fosa de las Marianas?|Unos 11 kilómetros|Unos 3 kilómetros|Unos 40 kilómetros
+m21|¿Dónde ensaya la NASA robots para Marte por lo seco que es?|En Atacama|En la Pampa|En los Monegros
+m22|¿Cuántas capitales tiene Sudáfrica?|Tres|Una|Cinco
+m23|¿Qué es más ancho?|Australia|La Luna|Son iguales
+m24|¿En qué país se hablan más lenguas?|En Papúa Nueva Guinea|En la India|En Suiza
+m25|¿Qué pueblo español está rodeado por Francia?|Llívia|Hondarribia|Canfranc
+m26|¿Qué les pasa a algunas casas de Baarle?|Las cruza una frontera|Están bajo tierra|Giran con el sol
+m27|¿Cuántos lagos tiene Finlandia?|Unos 188.000|Unos 1.000|Unos 15.000
+m28|¿Qué país tiene más pirámides que Egipto?|Sudán|Libia|Grecia
+f1|¿Cuál de estas es una baya para la botánica?|El plátano|La fresa|La frambuesa
+f2|¿Qué alimento casi no se estropea nunca bien cerrado?|La miel|La mantequilla|El yogur
+f3|¿Qué son los cacahuetes para la botánica?|Legumbres|Frutos secos|Cereales
+f4|¿Qué se vendía como medicina en los años 1830?|Pastillas de tomate|Jarabe de patata|Polvo de lechuga
+f5|¿Qué usaban los aztecas como dinero?|Granos de cacao|Plumas de pavo|Hojas de maíz
+f6|¿De qué color eran las primeras zanahorias cultivadas?|Moradas y amarillas|Naranjas|Verdes y azules
+f7|¿Por qué flotan las manzanas?|Una cuarta parte es aire|Tienen mucha grasa|Su piel repele el agua
+f8|¿Qué es casi todo el wasabi que se sirve?|Rábano picante teñido|Aguacate con chile|Té verde molido
+f9|¿Cuántas flores hacen falta para un gramo de azafrán?|Unas 150|Unas 5|Unas 10.000
+f10|¿Dónde crece el anacardo?|Colgando por fuera de su fruta|Bajo tierra|Dentro de una vaina
+f11|¿De qué planta sale la vainilla?|De una orquídea|De un cactus|De una palmera
+f12|¿En qué se diferencian la pimienta negra y la blanca?|En cómo se recoge y se trata|Son plantas distintas|En el país de origen
+f13|¿Qué es en realidad el picante?|Una señal de calor y dolor|Un sabor básico|Un olor muy fuerte
+f14|¿De dónde viene la patata?|De los Andes|De Irlanda|De China
+f15|¿Qué tienen en común el té verde y el negro?|Salen de la misma planta|No llevan cafeína|Los dos se fermentan años
+f16|Para la botánica, ¿qué es un calabacín?|Una fruta|Una raíz|Un tallo
+f17|¿Dónde crecen las piñas que comemos?|En una planta a ras de suelo|En lo alto de un árbol|En una enredadera
+f18|¿De dónde viene el cruasán?|De Austria|De Francia|De Suiza
+f19|¿Qué otra especia sale de la nuez moscada?|El macis|El comino|El cardamomo
+f20|¿Cuál es el quinto sabor?|El umami|El picante|El mentolado
+f21|¿En qué se diferencian las aceitunas verdes y las negras?|En la maduración|En el tipo de árbol|En que unas son injertos
+f22|¿Qué hace explotar las palomitas?|El agua de dentro|El aceite de la sartén|El aire de la bolsa
+f23|¿Qué comes al comerte un higo?|Flores que crecieron hacia dentro|Una raíz dulce|Una sola semilla enorme
+f24|¿Qué no lleva el chocolate blanco?|Pasta de cacao|Azúcar|Leche
+f25|¿Por qué se ponen rojas las gambas al cocerlas?|El calor destapa su pigmento|Absorben sal|Se les cuaja la sangre
+s1|¿Qué está más caliente?|El aire junto a un rayo|La superficie del Sol|La lava de un volcán
+s2|¿Qué le pasa a la duración de los días?|Aumenta muy poco a poco|Disminuye cada siglo|No cambia nunca
+s3|¿Cuánto mide el ADN de una sola célula estirado?|Unos dos metros|Unos dos milímetros|Unos dos kilómetros
+s4|¿Por qué tienes genes emparentados con los de un plátano?|Las células comparten tareas básicas|Por comer mucha fruta|Venimos de las plantas
+s5|¿Qué hay sobre todo en un átomo?|Espacio vacío|Protones apretados|Aire
+s6|¿Qué comparten un diamante y la mina de un lápiz?|El carbono|El plomo|El silicio
+s7|¿Dónde viaja más rápido el sonido?|En el agua|En el aire|Igual en los dos
+s8|¿A qué temperatura hierve el agua en lo alto del Everest?|A unos 70 °C|A unos 100 °C|A unos 130 °C
+s9|¿Qué metal se derrite en la mano?|El galio|El plomo|El aluminio
+s10|¿Qué teoría hace falta para que funcione el GPS?|La relatividad|La evolución|La deriva continental
+s11|¿Qué hace el agua al congelarse?|Ocupa más|Ocupa menos|Ocupa lo mismo
+s12|¿Dónde se descubrió primero el helio?|En el Sol|En un globo|En el fondo del mar
+s13|¿Dónde se formó el oro?|En el espacio|En los volcanes|En el fondo del mar
+s14|¿Con cuántas personas es probable que dos cumplan años el mismo día?|Con 23|Con 183|Con 366
+s15|En teoría, ¿hasta dónde llegarías doblando un papel 42 veces?|Hasta la Luna|Hasta el techo|Hasta la cima del Everest
+s16|¿De dónde sale cerca de la mitad del oxígeno que se produce?|Del mar|Del Amazonas|De los volcanes
+s17|¿Con quién están más emparentadas las setas?|Con los animales|Con las plantas|Con las bacterias
+s18|¿Qué es Pando, en Utah?|Un bosque que es un solo árbol|La cueva más honda|Un lago sin fondo
+s19|¿Cuántos años tiene el pino Matusalén?|Más de 4.800|Unos 300|Unos 1.200
+s20|¿Cuántas vueltas a la Tierra daría la luz en un segundo?|Más de siete|Media|Más de mil
+s21|¿Cuál es la temperatura más baja posible?|−273,15 °C|−100 °C|No hay límite
+s22|¿De quién vivió más cerca el tiranosaurio?|De ti|Del estegosaurio|De los dos igual
+s23|¿Qué son las aves?|Dinosaurios|Parientes de los murciélagos|Reptiles voladores como el pterodáctilo
+s24|¿Quién ganó el Nobel en dos ciencias distintas?|Marie Curie|Albert Einstein|Isaac Newton
+s25|¿Cómo se descubrió la penicilina?|Por un moho que se coló|Por un encargo militar|En un sueño
+s26|¿Qué pasa con los cuadernos de Marie Curie?|Siguen siendo radiactivos|Se perdieron en la guerra|Están escritos en clave
+s27|¿Por qué es azul el cielo?|El aire dispersa más esa luz|Refleja el mar|El oxígeno es azul
+s28|¿Qué metal es líquido a temperatura ambiente?|El mercurio|El estaño|El litio
+d1|¿Por qué te hace llorar la cebolla?|Suelta un gas irritante|Salpica jugo salado|Su olor te da pena
+d2|¿Cómo se llama el olor a lluvia?|Petricor|Rociana|Pluvina
+d3|¿Qué dio la idea del microondas?|Un dulce derretido en un bolsillo|Una olla olvidada al sol|Un rayo sobre una cocina
+d4|¿De dónde salieron las notas adhesivas?|De un pegamento fallido|De un concurso escolar|De una cinta de vendaje
+d5|¿Para qué es el agujero de la tapa del boli?|Para respirar si alguien se la traga|Para colgarlo de un hilo|Para gastar menos plástico
+d6|¿Para qué era el bolsillo pequeño de los vaqueros?|Para el reloj de cadena|Para las monedas|Para el mechero
+d7|¿Qué inspiró el velcro?|Los cardos pegados a un perro|Las patas de una araña|Las escamas de un pez
+d8|¿Por qué se arrugan los dedos en el agua?|Lo ordena el sistema nervioso|Se hinchan de agua|Pierden grasa
+d9|¿Para qué es el agujerito de la ventanilla del avión?|Para equilibrar la presión|Para renovar el aire|Para que salga el ruido
+d10|¿Qué se vendió primero con código de barras?|Un paquete de chicles|Una lata de sopa|Un periódico
+d11|¿Qué se inventó antes?|La lata|El abrelatas|Los dos a la vez
+d12|¿Qué suena cuando crujen los nudillos?|Una burbuja de gas|El hueso al rozar|Un tendón que se rompe
+d13|¿Con qué se borraba antes de la goma?|Con miga de pan|Con jabón|Con cera
+d14|¿Por qué tienen relieve las teclas F y J?|Para escribir sin mirar|Para limpiarlas mejor|Es un fallo de fábrica
+d15|¿Qué le pasó al primer semáforo?|Explotó|Lo robaron|Nadie lo respetó
+d16|¿Qué se contagia incluso al leer sobre ello?|El bostezo|El hipo|El estornudo
+d17|¿Qué era la arroba antes del correo?|Una medida de peso|Una moneda|Una nota musical
+d18|¿Qué invierte en realidad un espejo?|Delante y detrás|Izquierda y derecha|Arriba y abajo
+d19|¿Desde cuándo luce la bombilla de Livermore?|Desde 1901|Desde 1955|Desde 1980
+d20|¿Por qué «septiembre» suena a siete?|El año romano empezaba en marzo|Tenía siete semanas|Lo eligió el séptimo rey
+d21|¿A qué astro debe su nombre el miércoles?|A Mercurio|A Marte|A la Luna
+d22|¿Por qué sabe menos la comida en el avión?|Por el aire seco, la presión y el ruido|Porque no lleva sal|Porque se cocina en frío
+d23|¿Para qué se inventó el plástico de burbujas?|Como papel pintado|Para embalar relojes|Como juguete
+d24|¿Qué lado del papel de aluminio funciona mejor?|Los dos igual|El brillante|El mate
+d25|¿Por qué son hexagonales muchos lápices?|Para que no rueden|Para que pinten más fino|Por una ley alemana
+d26|¿Por qué inventó Walter Hunt el imperdible?|Para pagar una deuda|Para coser velas de barco|Para un disfraz
+d27|¿Qué produce el chasquido de un látigo?|La punta supera la velocidad del sonido|El cuero golpea el suelo|El mango vibra
+r1|¿Qué ayudó a hacer tan famosa a la Gioconda?|Que la robaron|Que se quemó un poco|Que la pintaron dos veces
+r2|¿Cuántos años pintó Van Gogh?|Unos diez|Unos cuarenta|Dos
+r3|¿Cómo estaba Beethoven al componer la Novena?|Casi sordo|Ciego|En la cárcel
+r4|¿Murieron el mismo día Cervantes y Shakespeare?|No, los calendarios eran distintos|Sí, el 23 de abril|No, fue en siglos distintos
+r5|¿Cómo pintó Miguel Ángel la Capilla Sixtina?|De pie|Tumbado|Colgado de cuerdas
+r6|¿Dónde estuvo muchos años el Guernica?|En Nueva York|En Moscú|En Gernika
+r7|¿Cuánto duraban las primeras películas?|Menos de un minuto|Media hora|Dos horas
+r8|¿Cuándo se empezó la Sagrada Familia?|En 1882|En 1926|En 1750
+r9|¿Quién es la novelista más vendida?|Agatha Christie|J. K. Rowling|Jane Austen
+r10|¿Con qué edad empezó Mary Shelley Frankenstein?|Con 18 años|Con 35 años|Con 60 años
+r11|¿De dónde salen los nombres de las notas musicales?|De un himno|De siete ciudades|De los planetas
+r12|¿Cuántas teclas tiene un piano normal?|88|64|100
+r13|¿De qué metal está forrado el Guggenheim de Bilbao?|De titanio|De plata|De aluminio
+r14|¿Dónde pintó Goya las Pinturas negras?|En las paredes de su casa|En una cárcel|En el Palacio Real
+r15|¿Qué tiene de especial 4′33″, de John Cage?|El intérprete no toca nada|Dura cuatro días|Se toca con un solo dedo
+r16|¿Cuántas versiones pintadas o al pastel hizo Munch de El grito?|Cuatro|Una|Veinte
+r17|¿Dónde se escribió la Historia de Genji?|En Japón|En Persia|En Grecia
+r18|¿Cuántas veces ganó Hitchcock el Óscar a mejor director?|Ninguna|Una|Cinco
+r19|¿Con qué edad componía ya Mozart?|Con cinco años|Con doce años|Con veinte años
+r20|¿Cuántos violines Stradivarius quedan?|Unos 500|Solo 7|Unos 20.000
+l1|¿Qué significaba «músculo» en latín?|Ratoncito|Piedra pequeña|Cuerda tensa
+l2|¿Con qué producto se relaciona «salario»?|Con la sal|Con el trigo|Con el aceite
+l3|¿Cómo nació «OK»?|Como una broma con faltas|Como una orden militar|Como la marca de un reloj
+l4|¿De qué idioma viene «robot»?|Del checo|Del japonés|Del inglés
+l5|¿De dónde viene «siesta»?|De la hora sexta|De un rey dormilón|De «silla» en árabe
+l6|¿De qué viene «trabajo»?|De un instrumento de tortura|De una herramienta del campo|De la palabra «pan»
+l7|¿De qué lengua vienen «tomate» y «chocolate»?|Del náhuatl|Del quechua|Del italiano
+l8|¿Con qué lengua está emparentada la palabra «izquierda»?|Con el euskera|Con el árabe|Con el alemán
+l9|¿De qué lengua viene «ojalá»?|Del árabe|Del griego|Del gallego
+l10|¿Cuántas lenguas se hablan en el mundo?|Unas 7.000|Unas 200|Unas 50.000
+l11|¿Qué era al principio la virgulilla de la ñ?|Otra n pequeña|Una tilde torcida|Una nota musical
+l12|¿De dónde viene «algoritmo»?|Del nombre de un matemático|De «ritmo» y «algo»|De una ciudad griega
+l13|¿A quién debe su nombre el sándwich?|A un conde inglés|A un panadero francés|A una playa
+l14|¿Por qué se dice «cuarentena»?|Por los 40 días de espera en Venecia|Por los 40 barcos hundidos|Por la edad de los marineros
+l15|¿Qué tiene de especial la palabra «murciélago»?|Lleva las cinco vocales|No rima con nada|Se lee igual al revés
+l16|¿Cómo se comunican de lejos en La Gomera?|Silbando|Con tambores|Con espejos
+l17|¿Qué quería decir «candidato» en Roma?|Vestido de blanco|El que promete|Hijo de senador
+l18|¿De qué animal viene la palabra «vacuna»?|De la vaca|Del caballo|Del mosquito
+l19|¿Qué decían mucho los soldados «bisoños»?|«Necesito», en italiano|«Adelante», en alemán|«Dos sueños», en latín
+l20|¿Qué puesto ocupa el español como lengua materna?|El segundo|El quinto|El décimo
+t1|¿Quién publicó en 1843 el primer programa informático?|Ada Lovelace|Alan Turing|Thomas Edison
+t2|¿De qué era el primer ratón de ordenador?|De madera|De hierro|De cristal
+t3|¿Qué decía el primer SMS?|Feliz Navidad|Hola, mundo|¿Dónde estás?
+t4|¿Qué encontraron dentro de un ordenador en 1947?|Una polilla|Un ratón|Una carta de amor
+t5|¿Cuándo se eligió la arroba para el correo?|En 1971|En 1989|En 2001
+t6|¿Qué vigilaba la primera webcam?|Una cafetera|Un banco|Un volcán
+t7|¿De quién es el nombre «Bluetooth»?|De un rey vikingo|De un dentista famoso|De una ballena
+t8|¿Cuánta memoria tenía el ordenador del Apolo 11?|Unos 4 KB|Unos 4 GB|Unos 400 MB
+t9|¿Qué empresa hizo la primera cámara digital?|Kodak|Apple|Sony
+t10|¿A quién fue la primera llamada con un móvil de mano?|A un rival de la competencia|A la madre del inventor|Al presidente
+t11|¿Para qué se creó el código QR?|Para piezas de coche|Para cartas de restaurante|Para entradas de cine
+t12|¿Por dónde viajan casi todos los datos entre continentes?|Por cables submarinos|Por satélite|Por antenas de radio
+t13|¿Dónde nació la primera página web?|En el CERN|En la NASA|En Microsoft
+t14|¿Qué significa «emoji»?|Imagen y letra|Emoción rápida|Cara redonda
+t15|¿Para qué se propuso la carita :-)?|Para señalar las bromas|Para firmar mensajes|Para ahorrar tinta
+t16|¿Cómo se llamaba antes Google?|BackRub|SearchBox|WebCat
+t17|¿Qué inventó Juan de la Cierva?|El autogiro|El paracaídas|El ala delta
+t18|¿Qué construyó Isaac Peral en 1888?|Un submarino eléctrico|Un tren volador|Un tranvía a vapor
+t19|¿Cuánto pesaba el primer disco duro?|Alrededor de una tonelada|Unos 300 gramos|Unos 10 kilos
+t20|¿Quién patentó en 1942 una idea parecida a la del Bluetooth?|La actriz Hedy Lamarr|El actor Charles Chaplin|La cantante Édith Piaf
+o1|¿Qué fijó los 42,195 km del maratón?|El recorrido de Londres 1908|La distancia exacta de la leyenda griega|Un error de imprenta
+o2|¿A qué deporte se ha jugado en la Luna?|Al golf|Al fútbol|Al tenis
+o3|¿Con qué se jugó el primer partido de baloncesto?|Con cestas de melocotones|Con aros de barril|Con redes de pesca
+o4|¿En qué se inspiran las tarjetas del fútbol?|En un semáforo|En una baraja|En la bandera de España
+o5|¿Cuánto duró el partido de tenis más largo?|Más de 11 horas|Unas 6 horas|Unas 24 horas
+o6|¿Por qué es amarillo el maillot del Tour?|Por el papel de un periódico|Por el sol de Provenza|Por un patrocinador de mostaza
+o7|¿Qué periódico dio color a la maglia rosa?|La Gazzetta dello Sport|El Corriere della Sera|La Stampa
+o8|¿Qué daba medallas olímpicas hasta 1948?|El arte|La cocina|El ajedrez
+o9|¿Qué juego fue olímpico entre 1900 y 1920?|Tirar de la cuerda|La carrera de sacos|El escondite
+o10|¿Qué va más rápido en los deportes de raqueta?|El volante de bádminton|La pelota de tenis|La pelota de pimpón
+o11|¿Cómo ganó Abebe Bikila el maratón de 1960?|Descalzo|Con botas militares|Corriendo de espaldas
+o12|¿Quién encontró la Copa del Mundo robada en 1966?|Un perro|Un niño|Un detective
+o13|¿Qué equipo ha estado siempre en Primera, con Madrid y Barça?|El Athletic|El Valencia|La Real Sociedad
+o14|¿Qué puso el marcador en el 10 de Nadia Comaneci?|1,00|10,00|0,10
+o15|¿A qué velocidad ha ido la pelota en cesta punta?|A más de 300 km/h|A unos 120 km/h|A unos 200 km/h
+o16|¿Por qué son amarillas las pelotas de tenis?|Por la televisión|Por la hierba|Porque el tinte era barato
+o17|¿Qué hay más?|Partidas de ajedrez posibles|Átomos en el universo visible|Granos de arena en la Tierra
+o18|¿Cuándo compitieron mujeres por primera vez en los Juegos?|En 1900|En 1896|En 1936
+o19|¿Representa cada aro olímpico un continente concreto?|No|Sí, desde el principio|Solo el azul y el rojo
+o20|¿Cómo se llaman muchos entrenos clásicos de CrossFit?|Con nombres de mujer|Con nombres de volcanes|Con números romanos`.split('\n').forEach(l=>{const[id,q,...o]=l.split('|');Object.assign(D.find(x=>x.id===id),{q,o})});
+const $=i=>document.getElementById(i),v=$('v'),N=D.length,de=i=>D.find(x=>x.id===i),vale=i=>!!de(i);
+const lee=(k,b)=>{try{return JSON.parse(localStorage.getItem(k))??b}catch(e){return b}},pon=(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}};
+const ORDEN='sdhlrtaecmfo',PULPO=T.a[2].replace(/<path d="M182[^>]*>/,'<path d="M176 174q24 36 48 0z" fill="#1d1330"/>');
+const fecha=(menos=0)=>{const h=new Date();return Math.round(Date.UTC(h.getFullYear(),h.getMonth(),h.getDate())/864e5)-menos};
+// fav: guardadas · res: {id:{f:día,ok:0|1}} · st: la tanda de hoy · ra: racha
+let fav=lee('andaya_fav',[]).filter(vale),res=lee('andaya_res',{}),st=lee('andaya_st',null),ra=lee('andaya_racha',{n:0,max:0,f:0}),tab='hoy',tema='',modo='';
+const guarda=()=>{pon('andaya_fav',fav);pon('andaya_res',res);pon('andaya_st',st);pon('andaya_racha',ra)};
+const azar=l=>l[Math.floor(Math.random()*l.length)],mezcla=l=>l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+// n curiosidades sin ver, de temas distintos; si se acaban, las que hace más que viste
+const saca=(n,no=[])=>{const s=[];
+ while(s.length<n){const usados=s.map(i=>i[0]),fuera=x=>!no.includes(x.id)&&!s.includes(x.id);let q=D.filter(x=>!res[x.id]&&fuera(x));
+  if(!q.length)q=D.filter(fuera).sort((a,b)=>res[a.id].f-res[b.id].f).slice(0,30);
+  const o=q.filter(x=>!usados.includes(x.k)),l=o.length?o:q;k=azar([...new Set(l.map(y=>y.k))]);s.push(azar(l.filter(x=>x.k===k)).id)}
+ return s};
+// repaso: algo de hace 3 días o más, primero lo que fallaste
+const paraRepaso=()=>{const l=Object.keys(res).filter(i=>vale(i)&&res[i].f<=fecha(3)),m=l.filter(i=>!res[i].ok);return l.length?azar(m.length?m:l):null};
+const tanda=()=>{const r=paraRepaso(),ids=saca(r?4:5,r?[r]:[]);if(r)ids.push(r);return{f:fecha(),ids,rep:r,n:0,r:{},ops:{},extra:false}};
+const alDia=()=>{if(!st||st.f!==fecha()||!st.ids?.every(vale)){st=tanda();pon('andaya_st',st)}};
+const racha=()=>ra.f>=fecha(1)?ra.n:0,dias=n=>n+(n===1?' día':' días');
 const comparte=/github\.io$/.test(location.hostname)&&!!navigator.share;
-const pinta=()=>{
- const act=hist[pos];ve(act);const x=D.find(y=>y.id===act),t=T[x.k];
- document.body.style.background=ver?'#fff':t[1];
- document.querySelector('meta[name=theme-color]').content=ver?'#ffffff':t[1];
- $('ver').setAttribute('aria-pressed',ver);$('ver').textContent=ver?'Volver':'Guardadas'+(fav.length?' '+fav.length:'');
- $('temas').hidden=$('ficha').hidden=ver;$('lista').hidden=!ver;
- for(const b of $('temas').children)b.setAttribute('aria-pressed',b.dataset.k===tema);
- if(ver){$('lista').innerHTML=fav.length?'<ul>'+fav.map(i=>{const y=D.find(z=>z.id===i);return`<li style="background:${T[y.k][1]}"><h3>${y.t}</h3><p>${y.d}</p><button data-q="${i}" aria-label="Quitar: ${y.t}">Quitar</button></li>`}).join('')+'</ul>':'<h2>Aún no has guardado ninguna</h2><p>Toca «Guardar» en las que quieras contar luego.</p>';return}
- $('dibujo').innerHTML=`<svg viewBox="0 0 400 300">${t[2]}</svg>`;
- $('tema').textContent=(x.id===dia.id?'La curiosidad de hoy':t[0])+' · llevas '+vistas.length+' de '+N;$('tit').textContent=x.t;$('mas').textContent=x.d;
- const g=fav.includes(act);$('ant').disabled=!pos;$('gua').textContent=g?'Guardada':'Guardar';$('gua').setAttribute('aria-pressed',g);$('cop').textContent=comparte?'Compartir':'Copiar'};
-const mueve=p=>{if(p<0){if(pos)pos--}else{if(pos<hist.length-1)pos++;else{hist.push(nueva());pos++}}pinta()};
-$('sig').onclick=()=>mueve(1);$('ant').onclick=()=>mueve(-1);
-$('ver').onclick=()=>{ver=!ver;pinta()};
-$('temas').onclick=e=>{const b=e.target.closest('button');if(!b)return;tema=b.dataset.k;if(tema&&hist[pos][0]!==tema){hist=hist.slice(0,pos+1);hist.push(nueva());pos++}pinta()};
-$('gua').onclick=()=>{const act=hist[pos];fav=fav.includes(act)?fav.filter(i=>i!==act):[act,...fav];guarda();pinta()};
-$('lista').onclick=e=>{const i=e.target.dataset.q;if(i){fav=fav.filter(j=>j!==i);guarda();pinta()}};
-$('cop').onclick=async()=>{const x=D.find(y=>y.id===hist[pos]),texto=`¿Sabías que…? ${x.t}. ${x.d}`;if(comparte){navigator.share({text:texto}).catch(()=>{});return}try{await navigator.clipboard.writeText(texto);$('cop').textContent='Copiada'}catch(e){$('cop').textContent='No se pudo'}};
-addEventListener('keydown',e=>{if(ver)return;if(e.key==='ArrowRight')mueve(1);if(e.key==='ArrowLeft')mueve(-1)});
-let x0,y0;$('ficha').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-$('ficha').addEventListener('touchend',e=>{const a=e.changedTouches[0].clientX-x0,b=e.changedTouches[0].clientY-y0;if(Math.abs(a)>60&&Math.abs(a)>2*Math.abs(b))mueve(a<0?1:-1)},{passive:true});
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({hist,pos,tema,ver}));
-const ini=d=>{if(d?.hist?.length&&d.hist.every(vale)&&d.hist[d.pos]){hist=d.hist;pos=d.pos;tema=d.tema||'';ver=!!d.ver}pinta()};
+const fondo=c=>{document.body.style.background=c;document.querySelector('meta[name=theme-color]').content=c};
+const svg=a=>`<div class="dib" aria-hidden="true"><svg viewBox="0 0 400 300">${a}</svg></div>`;
+const pasos=()=>{const a=st.extra?5:0,l=st.ids.slice(a);return'<div class="pasos" aria-hidden="true">'+l.map((i,j)=>`<i class="${i in st.r?(st.r[i]?'si':'no'):a+j===st.n?'ya':''}"></i>`).join('')+'</div>'};
+const ficha=(x,b)=>`<li style="background:${T[x.k][1]}"><h3>${x.t}</h3><p>${x.d}</p>${b}</li>`;
+const botFav=i=>`<button data-fav="${i}" aria-pressed="${fav.includes(i)}">${fav.includes(i)?'Guardada':'Guardar'}</button>`;
+
+const pintaHoy=()=>{
+ if(st.n>=st.ids.length)return fin();
+ const i=st.ids[st.n],x=de(i),t=T[x.k],a=st.extra?5:0,cab=`${st.rep===i&&st.n<5?'Repaso · ':st.extra?'Extra · ':''}${t[0]} · ${st.n-a+1} de 5`;fondo(t[1]);
+ if(!(i in st.r)){st.ops[i]??=mezcla([0,1,2]);
+  v.innerHTML=pasos()+svg(t[2])+`<p class="tema">${cab}</p><h2 tabindex="-1">${x.q}</h2><div class="ops">${st.ops[i].map(j=>`<button data-op="${j}">${x.o[j]}</button>`).join('')}</div>`;return}
+ v.innerHTML=pasos()+svg(t[2])+`<p class="ver" role="status">${st.r[i]?'¡Eso es!':'Casi. Era: '+x.o[0]}</p><h2 tabindex="-1">${x.t}</h2><p class="mas">${x.d}</p><div class="fila">${botFav(i)}<button data-cop="${i}">${comparte?'Compartir':'Copiar'}</button></div><button class="pri" data-sig>${st.n+1<st.ids.length?'Siguiente':'Terminar'}</button>`};
+const fin=()=>{fondo('#ffc53d');const h=st.ids,ok=h.filter(i=>st.r[i]).length,n=racha();
+ v.innerHTML=svg(PULPO)+`<h2 tabindex="-1">${ok===h.length?'¡Pleno!':'Hecho por hoy'}</h2><p class="mas">Mañana te esperan cinco más.</p><div class="cifras"><div><b>${ok}/${h.length}</b>aciertos</div><div><b>${n}</b>${n===1?'día':'días'} de racha</div><div><b>${Object.keys(res).filter(vale).length}</b>de ${N} en tu colección</div></div>`
+ +(st.extra?'':'<button class="pri" data-extra>Quiero cinco extra</button>')+`<ul class="lista">${h.map(i=>ficha(de(i),botFav(i))).join('')}</ul>`};
+const pintaCol=()=>{const vis=k=>D.filter(x=>x.k===k&&res[x.id]);
+ if(tema){const t=T[tema],l=vis(tema).sort((a,b)=>res[b.id].f-res[a.id].f),n=D.filter(x=>x.k===tema).length;fondo('#fff');
+  v.innerHTML=`<button data-tema="" style="align-self:start;background:none;padding-inline:0">‹ Colección</button><h2 tabindex="-1">${t[0]}</h2><p>${l.length} de ${n} descubiertas</p>`+(l.length?`<ul class="lista">${l.map(x=>ficha(x,botFav(x.id))).join('')}</ul>`:'<p class="mas">Aún no te ha salido ninguna de este tema.</p>');return}
+ fondo('#ffc53d');const R=Object.keys(res).filter(vale),ok=R.filter(i=>res[i].ok).length;
+ v.innerHTML=`<h2 tabindex="-1">Tu colección</h2><div class="cifras"><div><b>${racha()}</b>racha, tu récord es ${ra.max}</div><div><b>${R.length}</b>de ${N} descubiertas</div><div><b>${R.length?Math.round(ok/R.length*100)+'%':'–'}</b>acertadas</div></div><div class="temas">`
+ +[...ORDEN].map(k=>{const a=vis(k).length,n=D.filter(x=>x.k===k).length;return`<button data-tema="${k}" style="background:${T[k][1]}"><span>${T[k][0]}<b>${a} de ${n}</b></span><i><i style="width:${a/n*100}%"></i></i></button>`}).join('')
+ +`</div><section class="copia"><h3>Copia de seguridad</h3><p>Si borras el icono de la app se pierden la racha y la colección. Guarda antes una copia.</p><div class="fila"><button data-copia="g">Guardar copia</button><button data-copia="r">Recuperar copia</button></div>`
+ +(modo?`<textarea id="btx" aria-label="Texto de la copia" spellcheck="false" autocapitalize="off" ${modo==='g'?'readonly':'placeholder="Pega aquí el texto de tu copia"'}></textarea><button class="pri" data-copiar>${modo==='g'?'Copiar texto':'Recuperar'}</button>`:'')+'<p id="bm" role="status" style="margin-top:10px"></p></section>';
+ if(modo==='g')$('btx').value=JSON.stringify({app:'andaya',fav,res,ra,st})};
+const pintaFav=()=>{fondo('#fff');v.innerHTML='<h2 tabindex="-1">Guardadas</h2>'+(fav.length?`<ul class="lista">${fav.map(i=>ficha(de(i),`<button data-fav="${i}">Quitar</button><button data-cop="${i}">${comparte?'Compartir':'Copiar'}</button>`)).join('')}</ul>`:'<p class="mas">Aún no has guardado ninguna. Toca «Guardar» en las que quieras contar luego.</p>')};
+const pinta=(foco)=>{alDia();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
+ ({hoy:pintaHoy,col:pintaCol,fav:pintaFav})[tab]();if(foco){scrollTo(0,0);v.querySelector('h2')?.focus({preventScroll:true})}};
+
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;tema='';modo='';pinta(1)}};
+v.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(st.f!==fecha()&&('op'in d||'sig'in d||'extra'in d)){pinta(1);return}
+ if('op'in d){const i=st.ids[st.n];if(i in st.r)return;st.r[i]=+d.op===0?1:0;res[i]={f:fecha(),ok:st.r[i]};
+  if(Object.keys(st.r).length===5&&ra.f!==fecha()){ra.n=ra.f===fecha(1)?ra.n+1:1;ra.f=fecha();ra.max=Math.max(ra.max,ra.n)}
+  guarda();pinta(1)}
+ else if('sig'in d){st.n++;guarda();pinta(1)}
+ else if('extra'in d){if(!st.extra){st.ids.push(...saca(5,st.ids));st.extra=true;guarda()}pinta(1)}
+ else if('fav'in d){fav=fav.includes(d.fav)?fav.filter(i=>i!==d.fav):[d.fav,...fav];guarda();
+  if(tab==='fav')pinta();else{b.textContent=fav.includes(d.fav)?'Guardada':'Guardar';b.setAttribute('aria-pressed',fav.includes(d.fav))}}
+ else if('cop'in d){const x=de(d.cop),texto=`¿Sabías que…? ${x.t}. ${x.d}`;if(comparte){navigator.share({text:texto}).catch(()=>{});return}
+  try{await navigator.clipboard.writeText(texto);b.textContent='Copiada'}catch(e){b.textContent='No se pudo'}}
+ else if('tema'in d){tema=d.tema;pinta(1)}
+ else if('copia'in d){modo=d.copia;pinta();$('btx').scrollIntoView({block:'center'})}
+ else if('copiar'in d){const x=$('btx'),m=$('bm');
+  if(modo==='g'){try{await navigator.clipboard.writeText(x.value);m.textContent='Copiado. Pégalo en Notas o en un mensaje para ti.'}catch(e){x.select();m.textContent='Está seleccionado: mantén pulsado el texto y elige Copiar.'}return}
+  try{const o=JSON.parse(x.value.trim()),num=Number.isFinite;if(o.app!=='andaya'||!Array.isArray(o.fav)||!num(o.ra.n)||!num(o.ra.max)||!num(o.ra.f))throw 0;const r={};
+   for(const i in o.res)if(vale(i)&&num(o.res[i].f))r[i]={f:o.res[i].f,ok:o.res[i].ok?1:0};
+   fav=[...new Set([...fav,...o.fav.filter(vale)])];for(const i in r)if(!res[i]||res[i].f<r[i].f)res[i]=r[i];
+   if(o.ra.f>ra.f||(o.ra.f===ra.f&&o.ra.n>ra.n))ra={...ra,n:o.ra.n,f:o.ra.f};ra.max=Math.max(ra.max,o.ra.max,ra.n);
+   if(o.st?.f===fecha()&&Array.isArray(o.st.ids)&&o.st.ids.every(vale)&&o.st.r&&o.st.ops&&num(o.st.n)&&!Object.keys(st.r).length){for(const i in o.st.ops)o.st.ops[i]=mezcla([0,1,2]);st=o.st}
+   guarda();modo='';pinta();$('bm').textContent='Recuperada.'}catch(e){m.textContent='Ese texto no es una copia completa. Cópialo entero, desde la primera llave hasta la última.'}}};
+
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({fav,res,st,ra,tab,tema}));
+const ini=d=>{if(d?.st?.ids?.every(vale))({fav,res,st,ra,tab,tema}=d);pinta()};
 hot?.ready?hot.ready(ini):ini(hot?.data);
 // Aviso de versión nueva (solo en la web propia)
-const VERSION='2026.12.28-2';
+const VERSION='2026.12.28-3';
 const check=async()=>{if(window.claude||!/github\.io$/.test(location.hostname))return;
- try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([^']+)'/)||[])[1];
-  if(v&&v!==VERSION){$('upd').hidden=false;$('upd').onclick=()=>location.replace(location.pathname+'?v='+v)}}catch(e){}};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});check();
+ try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),n=(t.match(/const VERSION='([^']+)'/)||[])[1];
+  if(n&&n!==VERSION){$('upd').hidden=false;$('upd').onclick=()=>location.replace(location.pathname+'?v='+n)}}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(st.f!==fecha())pinta(1);check()}});check();
 }</script></body></html>
