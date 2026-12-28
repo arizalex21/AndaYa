@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>¡Anda ya! Curiosidades</title>
-<meta name="claude:search" content="App de curiosidades en castellano: muestra un dato sorprendente cada vez, con uno distinto cada día. Se pasa al siguiente, se filtra por tema (ciencia, día a día, historia, animales, espacio, cuerpo, mundo, comida), se guardan favoritas y se copia el texto. Colores planos a pantalla completa con un dibujo grande por tema. También: datos curiosos, sabías que, trivia.">
+<meta name="claude:search" content="App de curiosidades en castellano: muestra un dato sorprendente cada vez, con uno distinto cada día. Se pasa al siguiente, se filtra por tema (ciencia, día a día, historia, animales, espacio, cuerpo, mundo, comida, palabras, arte y música, tecnología, deporte), se guardan favoritas y se copia el texto. Colores planos a pantalla completa con un dibujo grande por tema. También: datos curiosos, sabías que, trivia.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Una curiosidad distinta cada día: ciencia, día a día, historia y más.">
 <meta name="theme-color" content="#5fd6cf">
@@ -40,6 +40,7 @@ h2{font-size:clamp(30px,8.4vw,48px);line-height:1.05;font-weight:800;margin:4px 
 #pie{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px}
 #pie button{background:rgba(255,255,255,.55)}
 #pie #sig{grid-column:1/-1;background:var(--ink);color:#fff;min-height:56px;border-radius:28px;font-size:18px}
+#pie :disabled{opacity:.45}
 #pie [aria-pressed=true]{background:#fff}
 </style>
 <main id="ficha">
@@ -61,6 +62,10 @@ h2{font-size:clamp(30px,8.4vw,48px);line-height:1.05;font-weight:800;margin:4px 
 <button id="upd" hidden>Nueva versión · tocar para actualizar</button>
 <script>{
 const T={
+r:['Arte y música','#ff8fa3',`<ellipse cx="200" cy="284" rx="140" ry="10" fill="#dc6079"/><path d="M200 30C100 30 40 90 40 155s60 115 130 115c34 0 30-22 24-38-8-24 8-38 34-38h60c44 0 72-22 72-60 0-60-70-104-160-104z" fill="#f6d9a8"/><path d="M288 194c44 0 72-22 72-60 0-34-22-62-58-81 30 60 10 110-74 141z" fill="#dcae6a"/><circle cx="120" cy="112" r="24" fill="#1763c6"/><circle cx="190" cy="78" r="22" fill="#ffc53d"/><circle cx="264" cy="92" r="22" fill="#e8344e"/><circle cx="306" cy="142" r="19" fill="#1c7a45"/><circle cx="104" cy="182" r="24" fill="#7a2f8f"/><circle cx="142" cy="232" r="13" fill="#ff8fa3"/>`],
+l:['Palabras','#c3e35b',`<path d="M50 40h210q24 0 24 24v90q0 24-24 24H130l-48 46v-46H50q-24 0-24-24V64q0-24 24-24z" fill="#7a2f8f"/><path d="M190 120h150q24 0 24 24v80q0 24-24 24h-14v40l-44-40h-92q-24 0-24-24v-80q0-24 24-24z" fill="#fff"/><path d="M118 156V92l54 64V92M122 68q12-12 24 0t24 0" fill="none" stroke="#c3e35b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><g fill="#1d1330"><circle cx="222" cy="186" r="11"/><circle cx="265" cy="186" r="11"/><circle cx="308" cy="186" r="11"/></g>`],
+t:['Tecnología','#8fb4ff',`<ellipse cx="200" cy="284" rx="150" ry="10" fill="#5a80d6"/><path d="M172 214h56l12 58h-80z" fill="#b9bfd0"/><rect x="50" y="24" width="300" height="196" rx="18" fill="#1d1330"/><rect x="66" y="40" width="268" height="150" rx="6" fill="#5fd6cf"/><path d="M334 40v150H226z" fill="#3fb5ae"/><circle cx="156" cy="100" r="11" fill="#1d1330"/><circle cx="244" cy="100" r="11" fill="#1d1330"/><path d="M160 138q40 34 80 0" fill="none" stroke="#1d1330" stroke-width="9" stroke-linecap="round"/><rect x="130" y="266" width="140" height="16" rx="8" fill="#e9ebf3"/>`],
+o:['Deporte','#ff9d5c',`<ellipse cx="200" cy="284" rx="110" ry="10" fill="#d97331"/><circle cx="200" cy="152" r="122" fill="#fff"/><path d="M240 37a122 122 0 0 1-100 221c100 0 160-120 100-221z" fill="#cfd4e4"/><path d="M200 104l46 33-18 54h-56l-18-54z" fill="#1d1330"/><path d="M200 104V62M246 137l42-14M228 191l26 36M172 191l-26 36M154 137l-42-14" stroke="#1d1330" stroke-width="8"/><path d="M168 35l32 27 32-27q-32-9-64 0zM322 152l-34-29 12-42q22 30 22 71zM290 233l-36-6-8 38q26-10 44-32zM110 233l36-6 8 38q-26-10-44-32zM78 152l34-29-12-42q-22 30-22 71z" fill="#1d1330"/>`],
 s:['Ciencia','#5fd6cf',`<ellipse cx="200" cy="284" rx="130" ry="10" fill="#2fa59f"/><path d="M168 30h64v84l86 138q12 28-20 28H102q-32 0-20-28l86-138z" fill="#fff"/><path d="M130 176q35-16 70 0t70 0l48 76q12 28-20 28H102q-32 0-20-28z" fill="#e8344e"/><path d="M270 176l48 76q12 28-20 28h-60q50-40 32-104z" fill="#b51e3b"/><rect x="154" y="18" width="92" height="22" rx="11" fill="#1d1330"/><g fill="#ffb3c0"><circle cx="150" cy="236" r="14"/><circle cx="196" cy="214" r="9"/><circle cx="222" cy="250" r="11"/></g><g fill="#ffc53d"><circle cx="292" cy="84" r="18"/><circle cx="326" cy="42" r="11"/><circle cx="98" cy="86" r="12"/></g>`],
 d:['Día a día','#ffab4a',`<ellipse cx="195" cy="276" rx="150" ry="13" fill="#d97c17"/><path d="M285 140h28a40 40 0 0 1 0 84h-40" fill="none" stroke="#1763c6" stroke-width="22"/><path d="M90 112h210v84q0 74-74 74h-62q-74 0-74-74z" fill="#2f7fe0"/><path d="M250 112h50v84q0 74-74 74h-30q60-40 54-158z" fill="#1763c6"/><ellipse cx="195" cy="112" rx="105" ry="22" fill="#fff"/><ellipse cx="195" cy="114" rx="88" ry="15" fill="#6b3a1e"/><g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"><path d="M150 76q-16-18 0-34t0-32M196 76q-16-18 0-34t0-32M242 76q-16-18 0-34t0-32"/></g>`],
 a:['Animales','#ff8364',`<ellipse cx="200" cy="284" rx="150" ry="10" fill="#d95a40"/><g fill="none" stroke="#7a2f8f" stroke-width="26" stroke-linecap="round"><path d="M150 185Q90 210 60 175"/><path d="M160 200Q120 270 60 255"/><path d="M185 205Q180 285 130 272"/><path d="M215 205Q220 285 270 272"/><path d="M240 200Q280 270 340 255"/><path d="M250 185Q310 210 340 175"/></g><path d="M200 20c70 0 92 55 82 108-6 32-22 50-22 74 0 22-120 22-120 0 0-24-16-42-22-74C108 75 130 20 200 20z" fill="#9b45b2"/><path d="M200 20c70 0 92 55 82 108-6 32-22 50-22 74 0 14-30 18-60 17 50-40 62-140 0-199z" fill="#7a2f8f"/><circle cx="168" cy="140" r="22" fill="#fff"/><circle cx="232" cy="140" r="22" fill="#fff"/><circle cx="174" cy="143" r="11" fill="#1d1330"/><circle cx="238" cy="143" r="11" fill="#1d1330"/><path d="M182 180q18 16 36 0" fill="none" stroke="#1d1330" stroke-width="6" stroke-linecap="round"/>`],
@@ -158,18 +163,234 @@ d6|El bolsillo pequeño de los vaqueros era para el reloj|Para el de cadena, que
 d7|El velcro se le ocurrió a un ingeniero paseando a su perro|George de Mestral miró al microscopio los cardos que se le pegaban y vio que tenían ganchitos.
 d8|Los dedos no se arrugan porque absorban agua|Lo ordena el sistema nervioso, que estrecha los vasos sanguíneos. Varios estudios dicen que así agarramos mejor lo mojado, aunque otro no lo confirmó.
 d9|El agujerito de la ventanilla del avión tiene su función|Equilibra la presión entre las capas de la ventana y ayuda a que no se empañe.
-d10|Lo primero que se vendió con código de barras fue un paquete de chicles|Fue en un supermercado de Ohio, en 1974.`.split('\n').map(l=>{const[id,t,d]=l.split('|');return{id,t,d,k:id[0]}});
+d10|Lo primero que se vendió con código de barras fue un paquete de chicles|Fue en un supermercado de Ohio, en 1974.
+a11|Las abejas bailan para dar direcciones|Con un baile en forma de ocho indican a sus compañeras hacia dónde y a qué distancia están las flores.
+a12|Los delfines duermen con medio cerebro|La otra mitad sigue despierta para salir a respirar y vigilar.
+a13|Los búhos no pueden mover los ojos|Los tienen fijos. Por eso giran la cabeza hasta unos 270 grados.
+a14|En los caballitos de mar, el embarazado es él|La hembra pone los huevos en una bolsa del macho, y él los lleva hasta que nacen las crías.
+a15|Una elefanta está embarazada casi dos años|Unos 22 meses, la gestación más larga entre los mamíferos.
+a16|El murciélago es el único mamífero que vuela de verdad|Las ardillas voladoras y otros parecidos solo planean.
+a17|La piel del oso polar es negra|Y su pelo no es blanco, sino transparente y hueco. Se ve blanco por cómo refleja la luz.
+a18|El ornitorrinco pone huevos y da leche|Como no tiene pezones, la leche le sale por la piel y las crías la lamen del pelo.
+a19|Los gatos no notan el sabor dulce|Les falta una parte del receptor que lo detecta. Si te piden helado, probablemente es por la grasa.
+a20|El halcón peregrino pasa de 300 km/h|Lo consigue al lanzarse en picado sobre su presa. Es el animal más rápido que se conoce.
+a21|Un ave vive dos veranos al año|El charrán ártico viaja del Ártico a la Antártida y vuelve. Es la migración más larga conocida.
+a22|Los cuervos recuerdan las caras|En un experimento siguieron molestando durante años a quien llevaba la máscara de la persona que los había atrapado.
+a23|Hay una medusa que puede volver a ser joven|La Turritopsis dohrnii, si se hiere o pasa hambre, puede regresar a su fase de pólipo y empezar de nuevo.
+a24|Los koalas tienen huellas dactilares|Se parecen tanto a las humanas que cuesta distinguirlas incluso al microscopio.
+a25|Las estrellas de mar no tienen cerebro|Tampoco sangre: mueven agua de mar por su cuerpo para desplazarse y alimentarse.
+e11|En el espacio nadie te oiría gritar|El sonido necesita algo por donde viajar, como el aire o el agua, y allí casi no hay nada.
+e12|Dentro del Sol cabrían 1,3 millones de Tierras|Eso, por volumen. De lado a lado cabrían unas 109 en fila.
+e13|La Voyager 1 es el objeto humano más lejano|Despegó en 1977 y ya salió de la burbuja de viento solar que rodea a los planetas.
+e14|El planeta más caliente no es el más cercano al Sol|Es Venus, con unos 465 °C. Su atmósfera atrapa el calor; Mercurio casi no tiene.
+e15|Urano gira tumbado|Su eje está inclinado unos 98 grados. Cada polo pasa unos 42 años de luz y otros 42 de oscuridad.
+e16|Siempre vemos la misma cara de la Luna|Tarda lo mismo en girar sobre sí misma que en dar la vuelta a la Tierra.
+e17|En Marte los atardeceres son azules|El polvo de su atmósfera deja pasar mejor la luz azul alrededor del Sol.
+e18|El Sol también da vueltas|Tarda unos 230 millones de años en rodear el centro de la Vía Láctea. En la vuelta anterior empezaban los dinosaurios.
+e19|Una cucharadita de estrella de neutrones pesaría más de mil millones de toneladas|Es lo que queda tras la explosión de una estrella grande: más masa que el Sol en unos 20 kilómetros.
+e20|Los astronautas crecen en el espacio|Sin gravedad, la columna se estira y ganan unos centímetros. Los pierden al volver.
+e21|Hay otro mundo con lagos, pero no son de agua|En Titán, una luna de Saturno, llueve metano y se forman ríos, lagos y mares.
+e22|Puedes ver otra galaxia sin telescopio|Andrómeda se distingue como una manchita en una noche oscura. Su luz salió hace unos 2,5 millones de años.
+c11|Tus riñones filtran unos 180 litros al día|Casi todo vuelve a la sangre. Solo acabas eliminando uno o dos litros.
+c12|Un glóbulo rojo vive unos cuatro meses|Tu cuerpo fabrica alrededor de dos millones por segundo para reponerlos.
+c13|Lo más duro de tu cuerpo no es un hueso|Es el esmalte de los dientes. A diferencia del hueso, no se regenera.
+c14|El mapa de sabores de la lengua es falso|Notas dulce, salado, ácido, amargo y umami en toda la lengua.
+c15|Tus oídos no se apagan al dormir|Siguen recibiendo sonidos, pero el cerebro descarta casi todos. Por eso tu nombre te despierta antes que otro ruido.
+c16|Dos personas cualesquiera comparten cerca del 99,9 % del ADN|Todas las diferencias genéticas entre humanos caben en lo poco que queda.
+c17|Tu órgano más grande es la piel|En un adulto ocupa casi dos metros cuadrados.
+c18|No usas solo el 10 % del cerebro|Es un mito. Las imágenes muestran actividad en prácticamente todas las zonas, también al dormir.
+c19|Tu pulmón izquierdo es más pequeño|Tiene dos lóbulos y el derecho, tres. Así deja sitio al corazón.
+c20|El fémur es tu hueso más largo|Mide alrededor de una cuarta parte de tu altura.
+c21|Parpadeas unas 15 veces por minuto|Mirando una pantalla, bastantes menos. Por eso se secan los ojos.
+c22|Tu intestino delgado mide unos 6 metros|Cabe porque va plegado, y sus paredes tienen millones de pelitos que multiplican la superficie.
+h21|La cúpula del Panteón de Roma sigue teniendo un récord|Casi 1.900 años después es la mayor del mundo de hormigón sin armar.
+h22|Las pinturas de Altamira las descubrió una niña|En 1879, María Sanz de Sautuola, de ocho años, miró al techo y vio los bisontes.
+h23|El Titanic tenía una chimenea que no echaba humo de las calderas|La cuarta servía sobre todo para ventilar y para dar aspecto de barco potente.
+h24|La guerra de los Cien Años duró 116|Fue de 1337 a 1453, entre Inglaterra y Francia, con varias pausas.
+h25|La Revolución de Octubre fue en noviembre|Rusia usaba aún el calendario juliano, que iba 13 días por detrás.
+h26|El acueducto de Segovia se sostiene sin cemento|Sus bloques de granito encajan por peso y equilibrio desde hace casi 2.000 años.
+h27|La peste negra mató al menos a un tercio de Europa|Ocurrió en pocos años, a mediados del siglo XIV.
+h28|En Corea se imprimía con tipos de metal antes que Gutenberg|El Jikji, de 1377, es unos 78 años anterior a su famosa Biblia.
+h29|Islandia tiene un parlamento con más de mil años|El Althing se reunió por primera vez en el año 930, al aire libre.
+h30|Nueva York se llamó Nueva Ámsterdam|La fundaron los neerlandeses. Los ingleses la tomaron en 1664 y le cambiaron el nombre.
+h31|La Estatua de la Libertad era marrón|Está recubierta de cobre. Se volvió verde en unas décadas por el contacto con el aire.
+h32|La piedra de Rosetta dice lo mismo en tres escrituras|Jeroglífico, demótico y griego. Por eso Champollion pudo descifrar los jeroglíficos en 1822.
+h33|Una mujer gobernó Egipto como faraón unos veinte años|Hatshepsut. En muchas estatuas aparece con la barba ceremonial de los reyes.
+h34|Nueva Zelanda fue el primer país donde votaron las mujeres|Fue en 1893. En España, las mujeres votaron por primera vez en unas generales en 1933.
+h35|En las paredes de Pompeya hay grafitis|Miles: anuncios electorales, declaraciones de amor, insultos y hasta cuentas de la compra.
+h36|Un samurái pudo haber enviado un fax a Abraham Lincoln|El fax se patentó en 1843, Lincoln murió en 1865 y los samuráis existieron hasta la década de 1870.
+h37|Alejandro Magno murió con 32 años|Para entonces su imperio iba de Grecia a la India.
+h38|El Muro de Berlín cayó por un anuncio confuso|En 1989, un portavoz dijo en directo que se podía cruzar «de inmediato». La gente fue y los guardias acabaron abriendo.
+h39|Solo hemos erradicado una enfermedad humana|La viruela, declarada extinguida en 1980 gracias a la vacunación.
+h40|Hace más de 3.700 años ya se ponían leyes por escrito en piedra|El Código de Hammurabi, de Babilonia, reúne unas 280 normas sobre comercio, familia y delitos.
+h41|El barco más lujoso de Suecia se hundió a los pocos minutos|El Vasa, en 1628, no llegó a navegar ni dos kilómetros. Se rescató en 1961 y hoy es un museo.
+h42|El papel moneda se inventó en China|Se usaba hace unos mil años, mucho antes de que hubiera billetes en Europa.
+h43|El puente transbordador más antiguo del mundo está en Bizkaia|Une Portugalete y Getxo desde 1893 y es Patrimonio de la Humanidad.
+m11|Rusia tiene once husos horarios|Cuando en un extremo se levantan, en el otro se van a dormir.
+m12|El país más pequeño cabe en un paseo|El Vaticano mide 0,44 kilómetros cuadrados.
+m13|Canadá tiene la costa más larga del mundo|Más de 200.000 kilómetros, contando sus miles de islas.
+m14|Hay un país entero dentro de otro|Lesoto está rodeado por Sudáfrica. También pasa con San Marino y el Vaticano, dentro de Italia.
+m15|Estambul está en dos continentes|El Bósforo separa la parte europea de la asiática, y miles de personas lo cruzan cada día para trabajar.
+m16|Groenlandia no es tan grande como parece|En muchos mapas se ve como África, pero África es unas 14 veces mayor. Es culpa de la proyección de Mercator.
+m17|Un solo lago guarda una quinta parte del agua dulce líquida de la superficie|Es el Baikal, en Siberia. Con más de 1.600 metros, es también el más profundo.
+m18|El Everest no es la montaña más alta desde la base|El Mauna Kea, en Hawái, mide más de 10.000 metros, pero más de la mitad está bajo el mar.
+m19|La cascada más alta mide casi un kilómetro|El Salto Ángel, en Venezuela, tiene 979 metros.
+m20|El punto más hondo del mar está a unos 11 kilómetros|Es la fosa de las Marianas. El Everest cabría dentro y le sobrarían unos dos kilómetros.
+m21|Hay un desierto tan seco que sirve para ensayar viajes a Marte|Es Atacama, en Chile. La NASA prueba allí sus robots.
+m22|Sudáfrica tiene tres capitales|Pretoria, Ciudad del Cabo y Bloemfontein se reparten el Gobierno, el Parlamento y la justicia.
+m23|Australia es más ancha que la Luna|De este a oeste mide unos 4.000 kilómetros. El diámetro de la Luna es de unos 3.475.
+m24|En un solo país se hablan más de 800 lenguas|Es Papúa Nueva Guinea, el país con más idiomas del mundo.
+m25|Hay un pueblo español rodeado por Francia|Es Llívia, en Girona. En 1659 se cedieron «los pueblos» de la zona y Llívia se libró por tener título de villa.
+m26|Hay casas con una frontera en medio|Pasa en Baarle, entre Bélgica y Países Bajos. Allí, el país de una casa lo decide su puerta principal.
+m27|Finlandia tiene unos 188.000 lagos|Más o menos uno por cada 30 habitantes.
+m28|Sudán tiene más pirámides que Egipto|Más de 200, construidas por los reyes de Kush. Son más pequeñas y puntiagudas.
+f11|La vainilla sale de una orquídea|Casi siempre se poliniza a mano, flor a flor. Por eso es tan cara.
+f12|La pimienta negra, la blanca y la verde son la misma planta|Cambia cuándo se recoge el grano y cómo se trata.
+f13|El picante no es un sabor|Es una señal de calor y dolor. La capsaicina activa los mismos receptores que una quemadura.
+f14|La patata viene de los Andes|Se cultiva allí desde hace miles de años. A Europa llegó en el siglo XVI.
+f15|El té verde y el negro salen de la misma planta|Es la Camellia sinensis. Cambia cuánto se dejan oxidar las hojas.
+f16|El calabacín, el pepino y el pimiento son frutas|Al menos para la botánica: salen de la flor y llevan semillas dentro.
+f17|Una piña tarda más de un año en crecer|Y no sale de un árbol, sino de una planta pegada al suelo.
+f18|El cruasán no nació en Francia|Viene de un bollo austriaco, el kipferl. En París se hizo famoso en el siglo XIX.
+f19|La nuez moscada da dos especias|La semilla es la nuez moscada, y la capa roja que la envuelve, el macis.
+f20|Hay un quinto sabor|El umami, descrito en 1908 por el japonés Kikunae Ikeda. Está en el queso curado, las setas, el tomate y el jamón.
+f21|Las aceitunas verdes y las negras son del mismo olivo|Las negras han madurado más, aunque algunas de lata son verdes oscurecidas en el proceso.
+f22|Las palomitas explotan por el agua|Cada grano guarda una gota. Al calentarse se convierte en vapor y revienta la cáscara.
+f23|Al comer un higo te comes flores|Están por dentro. Cada puntito crujiente es en realidad un fruto pequeño.
+f24|El chocolate blanco no lleva pasta de cacao|Se hace con manteca de cacao, leche y azúcar. Por eso no es marrón.
+f25|El color de las gambas ya estaba ahí|Tienen un pigmento rojo tapado por una proteína. El calor la rompe y aparece.
+s11|El agua crece al congelarse|Ocupa cerca de un 9 % más. Por eso el hielo flota y las botellas llenas revientan en el congelador.
+s12|El helio se descubrió antes en el Sol que en la Tierra|Se detectó en su luz en 1868. De ahí su nombre: helios es Sol en griego.
+s13|El oro de un anillo se formó en el espacio|Nació en sucesos muy violentos, como el choque de estrellas de neutrones, antes de que existiera la Tierra.
+s14|Con 23 personas es probable que dos cumplan años el mismo día|La probabilidad pasa del 50 %. Con 70 personas supera el 99,9 %.
+s15|Doblar un papel 42 veces te llevaría a la Luna|Cada doblez duplica el grosor. En la práctica cuesta pasar de siete.
+s16|La mitad del oxígeno que se produce viene del mar|Lo fabrica sobre todo el plancton, no los bosques.
+s17|Una seta se parece más a ti que a una lechuga|Los hongos están más emparentados con los animales que con las plantas.
+s18|Hay un bosque que es un solo árbol|Se llama Pando y está en Utah. Son unos 47.000 troncos idénticos unidos por la raíz.
+s19|Hay un pino con más de 4.800 años|Le llaman Matusalén y vive en California. Ya crecía antes de que existiera la Gran Pirámide.
+s20|La luz daría más de siete vueltas a la Tierra en un segundo|Recorre casi 300.000 kilómetros en ese tiempo.
+s21|Existe un frío máximo|Es el cero absoluto, −273,15 °C. No se puede alcanzar del todo, solo acercarse.
+s22|El tiranosaurio vivió más cerca de ti que del estegosaurio|Entre los dos dinosaurios pasaron unos 80 millones de años. Entre el tiranosaurio y tú, unos 66.
+s23|Las aves son dinosaurios|Descienden de los terópodos, el mismo grupo del velocirraptor.
+s24|Marie Curie es la única persona con Nobel en dos ciencias|Física en 1903 y Química en 1911.
+s25|La penicilina se descubrió por un descuido|En 1928, a Alexander Fleming se le coló un moho en un cultivo y vio que mataba las bacterias.
+s26|Los cuadernos de Marie Curie siguen siendo radiactivos|Se guardan en cajas forradas de plomo.
+s27|El cielo es azul porque el aire dispersa la luz|La azul se dispersa mucho más que la roja. Al atardecer la luz cruza más aire y llegan los tonos rojos.
+s28|El mercurio es un metal líquido|Es el único que lo es a temperatura ambiente normal. El galio y el cesio necesitan algo más de calor.
+d11|La lata se inventó décadas antes que el abrelatas|Se patentó en 1810, y los primeros abrelatas llegaron hacia 1850. Hasta entonces, martillo y cincel.
+d12|Los nudillos crujen por el gas|Al estirar la articulación baja la presión y se forma una burbuja en el líquido que la lubrica.
+d13|Antes de la goma se borraba con miga de pan|La goma de caucho empezó a usarse para borrar hacia 1770.
+d14|Las teclas F y J tienen un relieve por algo|Marcan dónde van los dedos índices para escribir sin mirar.
+d15|El primer semáforo explotó|Funcionaba con gas y se instaló en Londres en 1868. Una explosión hirió al policía que lo manejaba.
+d16|Bostezar se contagia|Incluso al leer sobre ello. También les pasa a los chimpancés y a algunos perros.
+d17|La arroba era una medida de peso|Unos 11,5 kilos. El símbolo ya se usaba siglos antes del correo electrónico.
+d18|El espejo no cambia la derecha por la izquierda|Lo que invierte es delante y detrás. Tu mano derecha sigue en el lado derecho.
+d19|Hay una bombilla encendida desde 1901|Está en un parque de bomberos de Livermore, en California. Solo se ha apagado en contadas ocasiones.
+d20|Septiembre era el mes siete|El año romano empezaba en marzo. Por eso octubre, noviembre y diciembre suenan a ocho, nueve y diez.
+d21|Los días de la semana llevan nombre de astros|Lunes es la Luna; martes, Marte; miércoles, Mercurio; jueves, Júpiter, y viernes, Venus.
+d22|La comida sabe menos en el avión|El aire seco, la presión y el ruido apagan el gusto, sobre todo lo dulce y lo salado.
+d23|El plástico de burbujas se inventó como papel pintado|Fue en 1957. No gustó en las paredes, pero resultó perfecto para embalar.
+d24|El papel de aluminio funciona igual por los dos lados|Uno brilla más solo porque en el último paso se laminan dos hojas juntas.
+d25|Muchos lápices son hexagonales para que no rueden|Además se agarran mejor y se desperdicia menos madera que con los redondos.
+d26|El imperdible se inventó para pagar una deuda|Según se cuenta, Walter Hunt debía 15 dólares. Lo patentó en 1849 y vendió la idea por 400.
+d27|El ruido del látigo es una pequeña explosión sónica|La punta supera la velocidad del sonido.
+r1|La Gioconda se hizo famosa en parte por un robo|Un empleado se la llevó del Louvre en 1911 escondida bajo la ropa. Tardó dos años en aparecer.
+r2|Van Gogh pintó durante solo unos diez años|En ese tiempo hizo unos 2.100 trabajos, contando dibujos.
+r3|Beethoven compuso la Novena casi sordo|En el estreno, en 1824, tuvieron que girarlo para que viera los aplausos.
+r4|Cervantes y Shakespeare no murieron el mismo día|Los dos tienen fecha de abril de 1616, pero España e Inglaterra usaban calendarios distintos. Había diez días de diferencia.
+r5|Miguel Ángel pintó la Capilla Sixtina de pie|No tumbado, como sale en el cine. Se quejó del dolor de cuello en un poema.
+r6|El Guernica no llegó a España hasta 1981|Picasso quiso que esperara a que hubiera democracia. Mientras tanto estuvo en Nueva York.
+r7|Las primeras películas duraban menos de un minuto|Los hermanos Lumière las proyectaron en París el 28 de diciembre de 1895.
+r8|La Sagrada Familia se empezó en 1882|Gaudí se hizo cargo un año después y le dedicó más de cuatro décadas.
+r9|Agatha Christie es la novelista más vendida|Se calculan unos 2.000 millones de libros.
+r10|Mary Shelley empezó Frankenstein con 18 años|Surgió en el verano de 1816, de un reto entre amigos para escribir historias de miedo.
+r11|Las notas musicales salen de un himno|Guido de Arezzo tomó, hace mil años, la primera sílaba de cada verso. El do se llamaba ut.
+r12|Un piano normal tiene 88 teclas|52 blancas y 36 negras.
+r13|El Guggenheim de Bilbao está forrado de titanio|Son unas 33.000 láminas muy finas que cambian de color con la luz.
+r14|Goya pintó sus obras más oscuras en las paredes de casa|Son las Pinturas negras. Después se pasaron a lienzo y hoy están en el Prado.
+r15|Hay una obra musical sin una sola nota|Es 4′33″, de John Cage, de 1952. La música son los ruidos de la sala.
+r16|El grito de Munch no es un solo cuadro|Hizo cuatro versiones entre pintura y pastel, además de una litografía.
+r17|Una de las primeras novelas la escribió una mujer en Japón|Es la Historia de Genji, de Murasaki Shikibu, de hace unos mil años.
+r18|Hitchcock nunca ganó el Óscar a mejor director|Estuvo nominado cinco veces. Le dieron uno honorífico en 1968.
+r19|Mozart ya componía con cinco años|Murió con 35 y dejó más de 600 obras.
+r20|Quedan unos 500 violines Stradivarius|Los hizo Antonio Stradivari en Cremona, en los siglos XVII y XVIII. Algunos se han vendido por millones.
+l1|«Músculo» significa ratoncito|Viene del latín musculus. A los romanos, un bíceps moviéndose les recordaba a un ratón bajo la piel.
+l2|«Salario» viene de la sal|Del latín salarium. Se relaciona con el dinero para comprar sal, aunque los detalles no están claros.
+l3|«OK» nació como una broma|Era la abreviatura de «oll korrect», una forma mal escrita a propósito. Se publicó en Boston en 1839.
+l4|«Robot» viene del checo y del teatro|De robota, trabajo forzado. Apareció en una obra de Karel Čapek de 1920.
+l5|«Siesta» viene de la hora sexta|Para los romanos era hacia el mediodía, el momento de más calor.
+l6|«Trabajo» viene de un instrumento de tortura|El tripalium eran tres palos donde se sujetaba al castigado.
+l7|«Tomate», «chocolate» y «aguacate» vienen del náhuatl|Es la lengua de los aztecas, y la hablan todavía más de un millón y medio de personas.
+l8|«Izquierda» se parece al euskera por algo|Está emparentada con ezkerra. Sustituyó a «siniestra», que se había cargado de mala fama.
+l9|«Ojalá» viene del árabe|De una expresión que significa «si Dios quiere» o «quiera Dios».
+l10|En el mundo se hablan unas 7.000 lenguas|Cerca del 40 % está en peligro de desaparecer.
+l11|La ñ nació para ahorrar espacio|Los copistas medievales escribían una n pequeña encima de otra. Esa n acabó siendo la virgulilla.
+l12|«Algoritmo» viene del nombre de una persona|Del matemático persa Al-Juarismi, del siglo IX. De un libro suyo viene también «álgebra».
+l13|El sándwich debe su nombre a un conde|El de Sandwich, en Inglaterra. En el siglo XVIII pedía la carne entre panes para no dejar lo que estaba haciendo.
+l14|«Cuarentena» son cuarenta días|Es lo que esperaban los barcos para entrar en Venecia cuando había peste.
+l15|«Murciélago» tiene las cinco vocales|Y viene de «ratón ciego», aunque los murciélagos sí ven.
+l16|En La Gomera hay un lenguaje silbado|El silbo gomero reproduce el español con silbidos que se oyen a varios kilómetros. Se enseña en la escuela.
+l17|«Candidato» quiere decir vestido de blanco|En Roma, quienes se presentaban a un cargo llevaban una toga blanqueada con tiza.
+l18|«Vacuna» viene de vaca|La primera, en 1796, usó la viruela de las vacas para proteger de la humana.
+l19|«Bisoño» viene del italiano|De bisogno, necesito: lo que repetían los soldados españoles recién llegados a Italia.
+l20|El español es la segunda lengua materna del mundo|Solo la supera el chino mandarín. La hablan casi 500 millones de personas desde la cuna.
+t1|El primer programa informático lo publicó una mujer en 1843|Ada Lovelace describió cómo calcular una serie de números con una máquina que nunca llegó a construirse.
+t2|El primer ratón de ordenador era de madera|Lo creó el equipo de Douglas Engelbart en los años 60. Tenía dos ruedas y un botón.
+t3|El primer SMS decía «Feliz Navidad»|Se envió en el Reino Unido el 3 de diciembre de 1992, en inglés.
+t4|En 1947 encontraron un bicho de verdad en un ordenador|Era una polilla en el Harvard Mark II. La pegaron en el cuaderno con la nota «primer caso real de bug encontrado».
+t5|La arroba del correo se eligió en 1971|Ray Tomlinson buscaba un símbolo que no apareciera en los nombres de la gente.
+t6|La primera webcam vigilaba una cafetera|Estaba en la Universidad de Cambridge, para no levantarse si no quedaba café.
+t7|El Bluetooth lleva el nombre de un rey vikingo|Harald Diente Azul unió a tribus danesas. El logo combina sus iniciales en runas.
+t8|El Apolo 11 llegó a la Luna con unos 4 KB de memoria|Tu móvil tiene más de un millón de veces más.
+t9|Kodak hizo la primera cámara digital en 1975|Pesaba unos 3,6 kilos y tardaba 23 segundos en guardar una foto en blanco y negro.
+t10|La primera llamada con un móvil de mano fue para la competencia|En 1973, Martin Cooper, de Motorola, llamó desde la calle a su rival de Bell Labs.
+t11|El código QR se creó para piezas de coche|Lo diseñó la empresa japonesa Denso Wave en 1994.
+t12|Internet va por debajo del mar|Más del 95 % de los datos entre continentes viaja por cables submarinos, no por satélite.
+t13|La primera página web se puede visitar todavía|La hizo Tim Berners-Lee en el CERN hacia 1991 y explicaba qué era la Web.
+t14|Los emojis nacieron en Japón|A finales de los 90. La palabra une «e», imagen, y «moji», letra: no tiene que ver con emoción.
+t15|La carita :-) tiene fecha de nacimiento|La propuso Scott Fahlman el 19 de septiembre de 1982 para señalar las bromas.
+t16|Google se llamó antes BackRub|El nombre actual juega con «gúgol», un 1 seguido de cien ceros.
+t17|El autogiro es un invento español|Juan de la Cierva lo hizo volar en 1923. Abrió el camino al helicóptero.
+t18|Un español construyó un submarino eléctrico con torpedos en 1888|Isaac Peral. Hoy se puede ver en Cartagena.
+t19|El primer disco duro ocupaba como dos neveras|Era de IBM, de 1956. Pesaba alrededor de una tonelada y guardaba unos 5 megas, más o menos una canción.
+t20|El wifi le debe algo a una actriz de Hollywood|Hedy Lamarr patentó en 1942, con George Antheil, un sistema de saltos de frecuencia. El Bluetooth usa una idea parecida.
+o1|El maratón mide 42,195 km por los Juegos de 1908|En Londres se fijó el recorrido entre el castillo de Windsor y el palco real. La distancia se hizo oficial en 1921.
+o2|Se ha jugado al golf en la Luna|Alan Shepard golpeó dos bolas en 1971, en la misión Apolo 14.
+o3|El baloncesto empezó con cestas de melocotones|En 1891. Tenían fondo, así que había que subir a sacar el balón en cada canasta.
+o4|Las tarjetas del fútbol se inspiraron en un semáforo|Se le ocurrieron al árbitro Ken Aston. Se estrenaron en el Mundial de 1970.
+o5|El partido de tenis más largo duró 11 horas y 5 minutos|Isner y Mahut lo jugaron durante tres días en Wimbledon 2010. El último set acabó 70-68.
+o6|El maillot amarillo tiene el color de un periódico|L’Auto, que organizaba el Tour, se imprimía en papel amarillo. El líder lo viste desde 1919.
+o7|La maglia rosa también viene de un periódico|La Gazzetta dello Sport, creadora del Giro, se imprime en papel rosa.
+o8|Hubo medallas olímpicas de arte|Entre 1912 y 1948 se competía en pintura, escultura, literatura, música y arquitectura.
+o9|El juego de tirar de la cuerda fue olímpico|Entre 1900 y 1920.
+o10|El volante de bádminton puede pasar de 400 km/h|Es el golpe más rápido entre los deportes de raqueta, aunque se frena enseguida.
+o11|Abebe Bikila ganó el maratón olímpico descalzo|Fue en Roma 1960. Cuatro años después volvió a ganar, esta vez con zapatillas.
+o12|Un perro encontró la Copa del Mundo|La robaron en Londres en 1966. Pickles la halló envuelta en papel de periódico junto a un seto.
+o13|Solo tres equipos han jugado siempre en Primera|Athletic, Real Madrid y Barcelona, desde la primera Liga, en 1929.
+o14|Nadia Comaneci dejó sin cifras al marcador|En Montreal 1976 logró el primer 10 olímpico en gimnasia. El panel mostró un 1,00.
+o15|En cesta punta, la pelota ha superado los 300 km/h|El récord más citado es de 302, en 1979. Por eso se juega con casco.
+o16|Las pelotas de tenis son amarillas por la televisión|Las blancas se veían mal en pantalla. El cambio se aprobó en 1972; Wimbledon esperó hasta 1986.
+o17|Hay más partidas de ajedrez posibles que átomos en el universo visible|Se estiman al menos 10 elevado a 120, frente a unos 10 elevado a 80 átomos.
+o18|Las mujeres compitieron en los Juegos por primera vez en 1900|Fue en París. Eran 22 entre casi mil deportistas.
+o19|Los aros olímpicos no representan cada uno un continente|El conjunto simboliza la unión de los cinco. Los colores se eligieron porque salían en las banderas de entonces.
+o20|El CrossFit pone nombres de mujer a sus entrenos clásicos|Fran, Grace o Helen. Muchos de los que llevan apellido, como Murph, homenajean a militares caídos.`.split('\n').map(l=>{const[id,t,d]=l.split('|');return{id,t,d,k:id[0]}});
 const $=i=>document.getElementById(i),N=D.length;
-// orden fijo que mezcla temas; el día de hoy decide por dónde se empieza
-const orden=[];for(let n=0;n<10;n++)[...'shdaemhcf'].forEach((k,j)=>orden.push(D.find(x=>x.id===k+((n*3+j)%10+1+(j===6?10:0)))));
-const h=new Date(),dia=Math.round(Date.UTC(h.getFullYear(),h.getMonth(),h.getDate())/864e5),hoy=orden[dia%N];
-let act=hoy.id,tema='',ver=false,fav=[];
-try{fav=JSON.parse(localStorage.getItem('andaya_fav')||'[]').filter(i=>D.some(x=>x.id===i))}catch(e){}
-const guarda=()=>{try{localStorage.setItem('andaya_fav',JSON.stringify(fav))}catch(e){}};
-$('temas').innerHTML=[['','Todas'],...[...'sdhaecmf'].map(k=>[k,T[k][0]])].map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');
+const lee=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch(e){return v}},pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const vale=i=>D.some(x=>x.id===i);
+let tema='',ver=false,fav=lee('andaya_fav',[]).filter(vale),vistas=lee('andaya_vistas',[]).filter(vale),hist=[],pos=0;
+// Elige una al azar entre las que no has visto; al acabar un tema, vuelve a empezar
+const nueva=()=>{const act=hist[pos],l=D.filter(x=>(!tema||x.k===tema)&&x.id!==act);let q=l.filter(x=>!vistas.includes(x.id));
+ if(!q.length){vistas=vistas.filter(i=>!l.some(x=>x.id===i));q=l}
+ const ks=[...new Set(q.map(x=>x.k))],otros=ks.filter(k=>k!==act?.[0]),k=(otros.length?otros:ks);const e=k[Math.floor(Math.random()*k.length)],m=q.filter(x=>x.k===e);return m[Math.floor(Math.random()*m.length)].id};
+const ve=i=>{if(!vistas.includes(i)){vistas.push(i);pon('andaya_vistas',vistas)}};
+const h=new Date(),fecha=h.getFullYear()+'-'+(h.getMonth()+1)+'-'+h.getDate();
+let dia=lee('andaya_dia',null);if(!dia||dia.f!==fecha||!vale(dia.id)){dia={f:fecha,id:nueva()};pon('andaya_dia',dia)}
+hist=[dia.id];
+const guarda=()=>pon('andaya_fav',fav);
+$('temas').innerHTML=[['','Todas'],...[...'sdhlrtaecmfo'].map(k=>[k,T[k][0]])].map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');
 const comparte=/github\.io$/.test(location.hostname)&&!!navigator.share;
 const pinta=()=>{
- const x=D.find(y=>y.id===act),t=T[x.k];
+ const act=hist[pos];ve(act);const x=D.find(y=>y.id===act),t=T[x.k];
  document.body.style.background=ver?'#fff':t[1];
  document.querySelector('meta[name=theme-color]').content=ver?'#ffffff':t[1];
  $('ver').setAttribute('aria-pressed',ver);$('ver').textContent=ver?'Volver':'Guardadas'+(fav.length?' '+fav.length:'');
@@ -177,23 +398,23 @@ const pinta=()=>{
  for(const b of $('temas').children)b.setAttribute('aria-pressed',b.dataset.k===tema);
  if(ver){$('lista').innerHTML=fav.length?'<ul>'+fav.map(i=>{const y=D.find(z=>z.id===i);return`<li style="background:${T[y.k][1]}"><h3>${y.t}</h3><p>${y.d}</p><button data-q="${i}" aria-label="Quitar: ${y.t}">Quitar</button></li>`}).join('')+'</ul>':'<h2>Aún no has guardado ninguna</h2><p>Toca «Guardar» en las que quieras contar luego.</p>';return}
  $('dibujo').innerHTML=`<svg viewBox="0 0 400 300">${t[2]}</svg>`;
- $('tema').textContent=x===hoy?'La curiosidad de hoy':t[0];$('tit').textContent=x.t;$('mas').textContent=x.d;
- const g=fav.includes(act);$('gua').textContent=g?'Guardada':'Guardar';$('gua').setAttribute('aria-pressed',g);$('cop').textContent=comparte?'Compartir':'Copiar'};
-const mueve=p=>{const l=orden.filter(x=>!tema||x.k===tema),i=l.findIndex(x=>x.id===act);act=l[(i+p+l.length)%l.length].id;pinta()};
+ $('tema').textContent=(x.id===dia.id?'La curiosidad de hoy':t[0])+' · llevas '+vistas.length+' de '+N;$('tit').textContent=x.t;$('mas').textContent=x.d;
+ const g=fav.includes(act);$('ant').disabled=!pos;$('gua').textContent=g?'Guardada':'Guardar';$('gua').setAttribute('aria-pressed',g);$('cop').textContent=comparte?'Compartir':'Copiar'};
+const mueve=p=>{if(p<0){if(pos)pos--}else{if(pos<hist.length-1)pos++;else{hist.push(nueva());pos++}}pinta()};
 $('sig').onclick=()=>mueve(1);$('ant').onclick=()=>mueve(-1);
 $('ver').onclick=()=>{ver=!ver;pinta()};
-$('temas').onclick=e=>{const b=e.target.closest('button');if(!b)return;tema=b.dataset.k;if(tema&&act[0]!==tema)act=orden.find(x=>x.k===tema).id;pinta()};
-$('gua').onclick=()=>{fav=fav.includes(act)?fav.filter(i=>i!==act):[act,...fav];guarda();pinta()};
+$('temas').onclick=e=>{const b=e.target.closest('button');if(!b)return;tema=b.dataset.k;if(tema&&hist[pos][0]!==tema){hist=hist.slice(0,pos+1);hist.push(nueva());pos++}pinta()};
+$('gua').onclick=()=>{const act=hist[pos];fav=fav.includes(act)?fav.filter(i=>i!==act):[act,...fav];guarda();pinta()};
 $('lista').onclick=e=>{const i=e.target.dataset.q;if(i){fav=fav.filter(j=>j!==i);guarda();pinta()}};
-$('cop').onclick=async()=>{const x=D.find(y=>y.id===act),texto=`¿Sabías que…? ${x.t}. ${x.d}`;if(comparte){navigator.share({text:texto}).catch(()=>{});return}try{await navigator.clipboard.writeText(texto);$('cop').textContent='Copiada'}catch(e){$('cop').textContent='No se pudo'}};
+$('cop').onclick=async()=>{const x=D.find(y=>y.id===hist[pos]),texto=`¿Sabías que…? ${x.t}. ${x.d}`;if(comparte){navigator.share({text:texto}).catch(()=>{});return}try{await navigator.clipboard.writeText(texto);$('cop').textContent='Copiada'}catch(e){$('cop').textContent='No se pudo'}};
 addEventListener('keydown',e=>{if(ver)return;if(e.key==='ArrowRight')mueve(1);if(e.key==='ArrowLeft')mueve(-1)});
 let x0,y0;$('ficha').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 $('ficha').addEventListener('touchend',e=>{const a=e.changedTouches[0].clientX-x0,b=e.changedTouches[0].clientY-y0;if(Math.abs(a)>60&&Math.abs(a)>2*Math.abs(b))mueve(a<0?1:-1)},{passive:true});
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({act,tema,ver}));
-const ini=d=>{if(D.some(x=>x.id===d?.act)){act=d.act;tema=d.tema||'';ver=!!d.ver}pinta()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({hist,pos,tema,ver}));
+const ini=d=>{if(d?.hist?.length&&d.hist.every(vale)&&d.hist[d.pos]){hist=d.hist;pos=d.pos;tema=d.tema||'';ver=!!d.ver}pinta()};
 hot?.ready?hot.ready(ini):ini(hot?.data);
 // Aviso de versión nueva (solo en la web propia)
-const VERSION='2026.12.28-1';
+const VERSION='2026.12.28-2';
 const check=async()=>{if(window.claude||!/github\.io$/.test(location.hostname))return;
  try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([^']+)'/)||[])[1];
   if(v&&v!==VERSION){$('upd').hidden=false;$('upd').onclick=()=>location.replace(location.pathname+'?v='+v)}}catch(e){}};
